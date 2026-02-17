@@ -1,3 +1,4 @@
+import 'package:fixon/core/utiles/app_logger.dart';
 import 'package:fixon/core/constants/keys.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
@@ -7,20 +8,46 @@ class SecureStorageHelper {
 
   // =================== Getters =================
   Future<String?> getToken() async {
-    return await secureStorage.read(key: Keys.token);
+    try {
+      return await secureStorage.read(key: Keys.token);
+    } on Exception catch (e) {
+      AppLogger.logError('Error getting token in secure storage', e);
+      return null;
+    }
   }
 
   Future<String?> getuserId() async {
-    return await secureStorage.read(key: Keys.userId);
+    try {
+      return await secureStorage.read(key: Keys.userId);
+    } on Exception catch (e) {
+      AppLogger.logError('Error getting user id in secure storage', e);
+      return null;
+    }
   }
 
   Future<String?> getString(String key) async {
-    return await secureStorage.read(key: key);
+    try {
+      return await secureStorage.read(key: key);
+    } on Exception catch (e) {
+      AppLogger.logError('Error getting string in secure storage', e);
+      return null;
+    }
   }
 
   // =================== Setters =================
   Future<void> setString(String key, String value) async {
-    await secureStorage.write(key: key, value: value);
+    try {
+      await secureStorage.write(key: key, value: value);
+    } on Exception catch (e) {
+      AppLogger.logError('Error setting string in secure storage', e);
+    }
   }
 
+  Future<void> remove(String key) async {
+    try {
+      await secureStorage.delete(key: key);
+    } on Exception catch (e) {
+      AppLogger.logError('Error removing string in secure storage', e);
+    }
+  }
 }

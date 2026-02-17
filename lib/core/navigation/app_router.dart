@@ -1,12 +1,24 @@
 import 'package:fixon/core/navigation/router_path.dart';
 import 'package:fixon/core/widgets/base_image_picker.dart';
+import 'package:fixon/features/client/cars/presentation/manager/cars_cubit/cars_cubit.dart';
 import 'package:fixon/features/client/cars/presentation/view/add_new_car.dart';
 import 'package:fixon/features/client/cars/presentation/view/car_details_view.dart';
 import 'package:fixon/features/client/cars/presentation/view/my_cars_view.dart';
 import 'package:fixon/features/client/cars/presentation/view/technical_condition.dart';
+import 'package:fixon/features/client/home/data/models/service_model.dart';
 import 'package:fixon/features/client/home/presentation/view/client_bottom_nav_bar.dart';
+import 'package:fixon/features/client/service_booking/data/models/service_booking_model.dart';
+import 'package:fixon/features/client/service_booking/presentation/view/preview_service_payment.dart';
+import 'package:fixon/features/client/service_booking/presentation/view/select_car_view.dart';
+import 'package:fixon/features/client/service_booking/presentation/view/select_service_details_view.dart';
+import 'package:fixon/features/client/service_booking/presentation/view/service_view.dart';
+import 'package:fixon/features/client/service_history/presentation/view/history_details_view.dart';
+import 'package:fixon/features/shared/auth/data/models/otp_view_arguments.dart';
+import 'package:fixon/features/shared/auth/data/models/sign_in_model.dart';
+import 'package:fixon/features/shared/auth/presentation/manager/social_login.dart/social_login_cubit.dart';
+import 'package:fixon/features/shared/auth/presentation/view/add_phone_view.dart';
 import 'package:fixon/features/shared/auth/presentation/view/forget_password/assign_password_view.dart';
-import 'package:fixon/features/shared/auth/presentation/view/forget_password/forget_password_otp_view.dart';
+import 'package:fixon/features/shared/auth/presentation/view/otp/otp_view.dart';
 import 'package:fixon/features/shared/auth/presentation/view/forget_password/forget_password_view.dart';
 import 'package:fixon/features/shared/auth/presentation/view/sign_in/sign_in_view.dart';
 import 'package:fixon/features/shared/auth/presentation/view/sign_up/sign_up_view.dart';
@@ -18,9 +30,14 @@ import 'package:fixon/features/shared/settings/presentation/view/views/change_la
 import 'package:fixon/features/shared/settings/presentation/view/views/profile_view.dart';
 import 'package:fixon/features/shared/splash/presentation/view/onboarding.dart';
 import 'package:fixon/features/shared/splash/presentation/view/splash_view.dart';
+import 'package:fixon/features/technican/home/presentation/view/technican_bottom_nav_bar.dart';
+import 'package:fixon/features/technican/technican_service/presentation/view/add_service_condition.dart';
+import 'package:fixon/features/technican/technican_service/presentation/view/technican_service_view.dart';
 import 'package:flutter/material.dart';
 
 class AppRouter {
+  static final GlobalKey<NavigatorState> navigatorKey =
+      GlobalKey<NavigatorState>();
   Route? generateRoute(RouteSettings settings) {
     final arguments = settings.arguments as dynamic;
     switch (settings.name) {
@@ -45,10 +62,10 @@ class AppRouter {
           ForgetPasswordView(),
           routeName: RouterPath.forgetPasswordView,
         );
-      case RouterPath.forgetPasswordOtpView:
+      case RouterPath.oOtpView:
         return _routeBuilder(
-          ForgetPasswordOtpView(),
-          routeName: RouterPath.forgetPasswordOtpView,
+          OtpView(arguments: arguments as OtpViewArguments),
+          routeName: RouterPath.oOtpView,
         );
       case RouterPath.assignPasswordView:
         return _routeBuilder(
@@ -69,17 +86,17 @@ class AppRouter {
         );
       case RouterPath.carDetailsView:
         return _routeBuilder(
-          CarDetailsView(),
+          CarDetailsView(carId: arguments),
           routeName: RouterPath.carDetailsView,
         );
       case RouterPath.technicalConditionView:
         return _routeBuilder(
-          TechnicalConditionView(),
+          TechnicalConditionView(id: arguments as int),
           routeName: RouterPath.technicalConditionView,
         );
       case RouterPath.addNewCarView:
         return _routeBuilder(
-          AddNewCarView(),
+          AddNewCarView(carsCubit: arguments as CarsCubit),
           routeName: RouterPath.addNewCarView,
         );
       case RouterPath.imagePreviewView:
@@ -88,7 +105,10 @@ class AppRouter {
           routeName: RouterPath.imagePreviewView,
         );
       case RouterPath.profileView:
-        return _routeBuilder(ProfileView(), routeName: RouterPath.profileView);
+        return _routeBuilder(
+          ProfileView(userData: arguments as AuthUser),
+          routeName: RouterPath.profileView,
+        );
       case RouterPath.notificationsView:
         return _routeBuilder(
           NotificationsView(),
@@ -103,6 +123,55 @@ class AppRouter {
         return _routeBuilder(
           ContactUsView(),
           routeName: RouterPath.contactUsView,
+        );
+      case RouterPath.technicanBottomNavBar:
+        return _routeBuilder(
+          TechnicanBottomNavBar(),
+          routeName: RouterPath.technicanBottomNavBar,
+        );
+      case RouterPath.technicanServiceView:
+        return _routeBuilder(
+          TechnicanServiceView(id: arguments as int),
+          routeName: RouterPath.technicanServiceView,
+        );
+      case RouterPath.addServiceConditionView:
+        return _routeBuilder(
+          AddServiceConditionView(serviceId: arguments as int),
+          routeName: RouterPath.addServiceConditionView,
+        );
+      case RouterPath.serviceView:
+        return _routeBuilder(
+          ServiceView(service: arguments as ServiceModel),
+          routeName: RouterPath.serviceView,
+        );
+      case RouterPath.selectCarView:
+        return _routeBuilder(
+          SelectCarView(serviceBooking: arguments as ServiceBookingModel),
+          routeName: RouterPath.selectCarView,
+        );
+      case RouterPath.selectServiceDetailsView:
+        return _routeBuilder(
+          SelectServiceDetailsView(
+            serviceBooking: arguments as ServiceBookingModel,
+          ),
+          routeName: RouterPath.selectServiceDetailsView,
+        );
+      case RouterPath.previewServicePaymentView:
+        return _routeBuilder(
+          PreviewServicePayment(
+            serviceBooking: arguments as ServiceBookingModel,
+          ),
+          routeName: RouterPath.previewServicePaymentView,
+        );
+      case RouterPath.historyDetailsView:
+        return _routeBuilder(
+          HistoryDetailsView(id: arguments as int),
+          routeName: RouterPath.historyDetailsView,
+        );
+      case RouterPath.addPhoneView:
+        return _routeBuilder(
+          AddPhoneView(socialLoginCubit: arguments as SocialLoginCubit),
+          routeName: RouterPath.addPhoneView,
         );
       default:
         return null;

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:fixon/core/manager/assets_manager/image_manager.dart';
 import 'package:fixon/core/manager/color_manager/color_manager.dart';
 import 'package:fixon/core/widgets/image/custom_network_image.dart';
+import 'package:fixon/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -15,6 +16,7 @@ class CustomImage extends StatefulWidget {
     this.width,
     this.clipType = ClipType.none,
     this.borderRadius,
+    this.color,
   });
 
   final String image;
@@ -23,7 +25,7 @@ class CustomImage extends StatefulWidget {
   final double? width;
   final ClipType clipType;
   final double? borderRadius;
-
+  final Color? color;
   @override
   State<CustomImage> createState() => _CustomImageState();
 }
@@ -81,6 +83,7 @@ class _CustomImageState extends State<CustomImage> {
         height: widget.height,
         width: widget.width,
         fit: widget.fit ?? BoxFit.cover,
+        colorFilter: ColorFilter.mode(widget.color!, BlendMode.srcIn),
       );
     } else {
       return Image.file(
@@ -122,11 +125,16 @@ class _CustomImageState extends State<CustomImage> {
   }
 
   _buildPlaceholder() {
-    return Image.asset(ImageManager.placeholder);
+    return;
   }
 
   _buildError() {
-    return Container(color: ColorManager.subText, child: Icon(Icons.error));
+    return Image.asset(
+      Assets.images.logoPng.path,
+      height: widget.height,
+      width: widget.width,
+      fit: widget.fit ?? BoxFit.cover,
+    );
   }
 }
 

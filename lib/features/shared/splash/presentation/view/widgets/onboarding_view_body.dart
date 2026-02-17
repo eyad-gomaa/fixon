@@ -23,9 +23,9 @@ class _OnboardingViewBodyState extends State<OnboardingViewBody> {
   int currentIndex = 0;
   final PageController pageController = PageController();
   void start() {
-    getIt<SharedPrefsHelper>().setString(Keys.showOnboarding, "false");
+    getIt<SharedPrefsHelper>().setBool(Keys.showOnboarding, false);
     context.pushNamedAndRemoveUntil(
-      RouterPath.userTypeView,
+      RouterPath.signInView,
       predicate: (_) => false,
     );
   }
@@ -54,7 +54,6 @@ class _OnboardingViewBodyState extends State<OnboardingViewBody> {
         // PageView
         Expanded(
           child: PageView.builder(
-            physics: NeverScrollableScrollPhysics(),
             controller: pageController,
             onPageChanged: (index) {
               setState(() {
@@ -72,7 +71,6 @@ class _OnboardingViewBodyState extends State<OnboardingViewBody> {
         // PageIndicator
         _buildPageIndicator(context),
         SizedBox(height: (context.height * 0.05)),
-
         // PrimaryButton
         PrimaryButton(
           text: currentIndex == _onboardingModels(context).length - 1
@@ -107,7 +105,7 @@ class _OnboardingViewBodyState extends State<OnboardingViewBody> {
                 start();
               },
               child: Text(
-                "skip",
+                "skip".tr(),
                 style: Theme.of(context).textTheme.titleMedium,
               ),
             ),
@@ -155,18 +153,18 @@ class _OnboardingViewBodyState extends State<OnboardingViewBody> {
 
   List<OnboardingModel> _onboardingModels(BuildContext context) => [
     OnboardingModel(
-      title: "onboardingTitle1",
-      description: "onboardingDescription1",
+      title: "onboardingTitle1".tr(),
+      description: "onboardingDescription1".tr(),
       image: Assets.images.onboardingImage1.path,
     ),
     OnboardingModel(
-      title: "onboardingTitle2",
-      description: "onboardingDescription2",
+      title: "onboardingTitle2".tr(),
+      description: "onboardingDescription2".tr(),
       image: Assets.images.onboardingImage2.path,
     ),
     OnboardingModel(
-      title: "onboardingTitle3",
-      description: "onboardingDescription3",
+      title: "onboardingTitle3".tr(),
+      description: "onboardingDescription3".tr(),
       image: Assets.images.onboardingImage3.path,
     ),
   ];

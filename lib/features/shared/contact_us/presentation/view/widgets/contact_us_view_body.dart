@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:fixon/core/extensions/gap_extension.dart';
 import 'package:fixon/core/extensions/padding_widget_extension.dart';
 import 'package:fixon/core/manager/color_manager/color_manager.dart';
@@ -14,53 +15,55 @@ class ContactUsViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          "هل لديك شكوى أو استفسار؟ يسعدنا سماعك ومساعدتك",
-          style: Theme.of(context).textTheme.bodyLarge,
-        ),
-        16.height,
-        Text(
-          "هل لديك شكوى أو استفسار؟ يسعدنا سماعك ومساعدتك",
-          style: Theme.of(context).textTheme.bodySmall,
-        ),
-        8.height,
-        CustomTextField(maxLines: 5, hint: "اكتب مشكلتك أو استفسارك هنا."),
-        16.height,
-        Text(
-          "إرفاق ملف ( اختياري)",
-          style: Theme.of(context).textTheme.bodySmall,
-        ),
-        8.height,
-        Row(
-          children: [
-            CardDecoration(
-              child: Icon(
-                TablerIcons.paperclip,
-                color: ColorManager.subText,
-                size: 24,
-              ).paddingSymmetric(horizontal: 40, vertical: 20),
-            ),
-            12.width,
-            Expanded(
-              child: Text(
-                "يمكنك رفع صورة أو ملف داعم لشكواك أو استفسارك، مع التأكد من أن التفاصيل واضحة وقابلة للقراءة",
-                style: Theme.of(
-                  context,
-                ).textTheme.bodySmall?.copyWith(color: ColorManager.subText),
+    return SingleChildScrollView(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "contact_complaint_question".tr(),
+            style: Theme.of(context).textTheme.bodyLarge,
+          ),
+          16.height,
+          Text(
+            "contact_complaint_question".tr(),
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+          8.height,
+          CustomTextField(maxLines: 5, hint: "write_your_issue".tr()),
+          16.height,
+          Text(
+            "attach_file_optional".tr(),
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+          8.height,
+          Row(
+            children: [
+              CardDecoration(
+                child: Icon(
+                  TablerIcons.paperclip,
+                  color: ColorManager.subText,
+                  size: 24,
+                ).paddingSymmetric(horizontal: 40, vertical: 20),
               ),
-            ),
-          ],
-        ),
-        24.height,
-        PrimaryButton(text: "إرسال", onPressed: () {}),
-        16.height,
-        Center(
-          child: CustomTextButton(text: "إلغاء", onPressed: () {}),
-        ),
-      ],
+              12.width,
+              Expanded(
+                child: Text(
+                  "contact_upload_hint".tr(),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodySmall?.copyWith(color: ColorManager.subText),
+                ),
+              ),
+            ],
+          ),
+          24.height,
+          PrimaryButton(text: "send".tr(), onPressed: () {}),
+          16.height,
+          Center(
+            child: CustomTextButton(text: "cancel".tr(), onPressed: () {}),
+          ),
+        ],
+      ),
     );
   }
 }

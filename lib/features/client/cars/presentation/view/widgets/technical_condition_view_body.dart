@@ -1,28 +1,75 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:fixon/core/extensions/gap_extension.dart';
 import 'package:fixon/core/manager/color_manager/color_manager.dart';
+import 'package:fixon/core/utiles/cubit/cubit_states.dart';
+import 'package:fixon/core/widgets/CustomEmptyListWidget.dart';
+import 'package:fixon/core/widgets/custom_error_widget.dart';
 import 'package:fixon/core/widgets/fields/custom_text_field.dart';
 import 'package:fixon/core/widgets/image/custom_image.dart';
+import 'package:fixon/features/client/cars/data/models/technican_condition_model.dart';
+import 'package:fixon/features/client/cars/presentation/manager/technican_condition_cubit/technican_condition_cubit.dart';
+import 'package:fixon/features/client/cars/presentation/manager/technican_condition_cubit/technican_condition_state.dart';
 import 'package:fixon/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class TechnicalConditionViewBody extends StatelessWidget {
-  const TechnicalConditionViewBody({super.key});
-
+  const TechnicalConditionViewBody({super.key, required this.id});
+  final int id;
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SingleChildScrollView(
-        child: Column(
-          children: List.generate(
-            3,
-            (_) => _buildSection(context, "المحرك والأنظمة الكهربائية"),
+    return BlocBuilder<TechnicanConditionCubit, TechnicanConditionState>(
+      builder: (context, state) {
+        if (state.getTechnicanConditionStatus == CubitState.error) {
+          return CustomErrorWidget(
+            onRetry: () {
+              context.read<TechnicanConditionCubit>().getTechnicanCondition(id);
+            },
+            errorTitle: "error_loading_technican_condition".tr(),
+            errorMessage: "error_loading_technican_condition_description".tr(),
+          );
+        }
+        if (state.getTechnicanConditionStatus == CubitState.success &&
+            state.technicanCondition.isEmpty) {
+          return CustomEmptyListWidget(
+            emptyStateTitle: "no_technican_condition_found".tr(),
+            emptyStateMessage: "no_technican_condition_found_description".tr(),
+          );
+        }
+        return Skeletonizer(
+          enabled: state.getTechnicanConditionStatus == CubitState.loading,
+          child: RefreshIndicator(
+            onRefresh: () async {
+              context.read<TechnicanConditionCubit>().getTechnicanCondition(id);
+            },
+            child: SingleChildScrollView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              child: Column(
+                spacing: 10,
+                children: List.generate(
+                  state.getTechnicanConditionStatus == CubitState.loading
+                      ? 10
+                      : state.technicanCondition.length,
+                  (index) => _buildSection(
+                    context,
+                    state.getTechnicanConditionStatus == CubitState.loading
+                        ? null
+                        : state.technicanCondition[index],
+                  ),
+                ),
+              ),
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 
-  Container _buildSection(BuildContext context, String title) {
+  Container _buildSection(
+    BuildContext context,
+    TechnicanConditionCategoryModel? category,
+  ) {
     return Container(
       margin: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       padding: EdgeInsets.all(20),
@@ -43,21 +90,24 @@ class TechnicalConditionViewBody extends StatelessWidget {
         children: [
           Row(
             children: [
-              CustomImage(
-                image: Assets.images.logoPng.path,
-                height: 24,
-                width: 24,
-              ),
+              CustomImage(image: category?.icon ?? "", height: 24, width: 24),
               8.width,
-              Text(title, style: Theme.of(context).textTheme.titleMedium),
+              Text(
+                category?.name ?? "",
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
             ],
           ),
           21.height,
           Column(
             spacing: 8,
             children: List.generate(
-              3,
-              (_) => _buildSectionItem(context, "فلتر الزيت", "جيد"),
+              category?.items?.length ?? 0,
+              (index) => _buildSectionItem(
+                context,
+                category?.items?[index].name ?? "",
+                category?.items?[index].selectedOption?.value ?? "",
+              ),
             ),
           ),
         ],
@@ -72,20 +122,17 @@ class TechnicalConditionViewBody extends StatelessWidget {
         Text(title, style: Theme.of(context).textTheme.titleMedium),
         8.height,
         Container(
+          width: double.infinity,
           padding: EdgeInsets.all(12),
           decoration: BoxDecoration(
             border: Border.all(color: Colors.grey.shade200),
             borderRadius: BorderRadius.circular(8),
           ),
-          child: Row(
-            children: [
-              Text(
-                value,
-                style: Theme.of(
-                  context,
-                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w400),
-              ),
-            ],
+          child: Text(
+            value,
+            style: Theme.of(
+              context,
+            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w400),
           ),
         ),
       ],

@@ -13,6 +13,8 @@ class PrimaryButton extends StatelessWidget {
     this.width,
     this.height,
     this.isDisabled = false,
+    this.backgroundColor,
+    this.textColor,
   });
   final String text;
   final bool isLoading;
@@ -21,6 +23,8 @@ class PrimaryButton extends StatelessWidget {
   final double? width;
   final double? height;
   final bool? isDisabled;
+  final Color? backgroundColor;
+  final Color? textColor;
   @override
   Widget build(BuildContext context) {
     return IgnorePointer(
@@ -32,18 +36,28 @@ class PrimaryButton extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 32, vertical: 12),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(8),
-            color: isDisabled ?? false
-                ? ColorManager.subText
-                : ColorManager.primary,
+            color:
+                backgroundColor ??
+                (isDisabled ?? false
+                    ? ColorManager.subText
+                    : ColorManager.primary),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               isLoading
-                  ? CircularProgressIndicator()
+                  ? SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(),
+                    )
                   : Text(
                       text,
-                      style: textStyle ?? TextStyleManager.style18BoldWhite,
+                      style:
+                          textStyle ??
+                          TextStyleManager.style18BoldWhite.copyWith(
+                            color: textColor ?? Colors.white,
+                          ),
                     ),
             ],
           ),
@@ -75,13 +89,13 @@ class SecondaryButton extends StatelessWidget {
       onTap: onPressed,
       child: Container(
         constraints: BoxConstraints(
-          maxWidth: width ?? context.width * 0.6,
+          maxWidth: width ?? double.infinity,
           maxHeight: height ?? double.infinity,
         ),
         padding: EdgeInsets.symmetric(horizontal: 32, vertical: 12),
         decoration: BoxDecoration(
           color: ColorManager.primary.withValues(alpha: 0.1),
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(8),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,

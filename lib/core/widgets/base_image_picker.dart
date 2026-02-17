@@ -27,6 +27,7 @@ class BaseImagePicker extends StatefulWidget {
     this.withReplaceChild = true,
     this.pickerBottomSheetStyle,
   });
+
   final Widget child;
   final Widget Function(String path)? imagePlacholder;
   final Widget? addImageButton;
@@ -49,14 +50,14 @@ class _BaseImagePickerState extends State<BaseImagePicker> {
     super.initState();
     _imagePicker = ImagePicker();
   }
-  
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     _pickerBottomSheetStyle =
         widget.pickerBottomSheetStyle ??
         PickerBottomSheetStyle(
-          title: "add_image",
+          title: "add_image".tr(),
           backgroundColor: Theme.of(context).colorScheme.surface,
           borderRadius: 12,
           padding: 20,
@@ -164,7 +165,7 @@ class _BaseImagePickerState extends State<BaseImagePicker> {
 
   Widget _buildImagePickerWidget() {
     if (_images.isEmpty || widget.withReplaceChild == false) {
-      return InkWell(
+      return GestureDetector(
         onTap: () {
           showModalBottomSheet(
             backgroundColor: _pickerBottomSheetStyle.backgroundColor,

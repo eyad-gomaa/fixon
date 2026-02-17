@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:fixon/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:fixon/core/manager/assets_manager/image_manager.dart';
 
@@ -27,8 +28,8 @@ class CustomNetworkImage extends StatelessWidget {
         width: width,
         imageUrl: image,
         errorWidget: (context, url, error) => errorWidget??
-            Image.asset(ImageManager.placeholder),
-        placeholder: (context, url) => placeholder?? Image.asset(ImageManager.placeholder),
+            Image.asset(Assets.images.logoPng.path),
+        placeholder: (context, url) => placeholder?? Image.asset(Assets.images.logoPng.path),
         fit: fit ?? BoxFit.cover,
       ),
     );

@@ -1,4 +1,3 @@
 class ApiConstants {
-  static const String baseUrl = 'https://kingdomofsteps.com/api/v1/';
-
+  static const String baseUrl = 'https://fixon.athr-eg.com/api/v1';
 }

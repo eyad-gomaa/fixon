@@ -79,21 +79,24 @@ class _BannersState extends State<Banners> {
                   child: Align(
                     alignment: Alignment.bottomCenter,
                     child: SizedBox(
-                      height: context.responsiveHeight(8),
+                      height: context.responsiveHeight(6),
                       child: ListView.builder(
                         shrinkWrap: true,
                         scrollDirection: Axis.horizontal,
-                        itemBuilder: (context, index) => AnimatedContainer(
-                          duration: const Duration(milliseconds: 300),
-                          height: context.responsiveHeight(8),
-                          width: context.responsiveHeight(
-                            currentIndex == index ? 35 : 25,
-                          ),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(10),
-                            color: currentIndex == index
-                                ? ColorManager.primary
-                                : Colors.grey.shade200,
+                        itemBuilder: (context, index) => Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 2),
+                          child: AnimatedContainer(
+                            duration: const Duration(milliseconds: 300),
+                            height: context.responsiveHeight(8),
+                            width: context.responsiveHeight(
+                              currentIndex == index ? 35 : 25,
+                            ),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(10),
+                              color: currentIndex == index
+                                  ? ColorManager.primary
+                                  : Colors.grey.shade200,
+                            ),
                           ),
                         ),
                         itemCount: widget.banners.length,

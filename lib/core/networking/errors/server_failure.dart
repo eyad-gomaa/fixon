@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:fixon/core/networking/errors/failure.dart';
 
 class ServerFailure extends Failure {
@@ -8,13 +9,13 @@ class ServerFailure extends Failure {
   factory ServerFailure.fromDioError({required DioException dioException}) {
     switch (dioException.type) {
       case DioExceptionType.connectionTimeout:
-        return ServerFailure(errMessage: 'انتهت مهلة الاتصال بالخادم');
+        return ServerFailure(errMessage: 'connectionTimeout'.tr());
       case DioExceptionType.sendTimeout:
-        return ServerFailure(errMessage: 'انتهت مهلة إرسال الطلب للخادم');
+        return ServerFailure(errMessage: 'sendTimeout'.tr());
       case DioExceptionType.receiveTimeout:
-        return ServerFailure(errMessage: 'انتهت مهلة استقبال الرد من الخادم');
+        return ServerFailure(errMessage: 'receiveTimeout'.tr());
       case DioExceptionType.badCertificate:
-        return ServerFailure(errMessage: 'شهادة اتصال غير صالحة مع الخادم');
+        return ServerFailure(errMessage: 'badCertificate'.tr());
       case DioExceptionType.badResponse:
         // Failure from response status code
         return ServerFailure.fromResponse(
@@ -22,13 +23,11 @@ class ServerFailure extends Failure {
           response: dioException.response!.data,
         );
       case DioExceptionType.cancel:
-        return ServerFailure(errMessage: 'تم إلغاء الطلب للخادم');
+        return ServerFailure(errMessage: 'requestCancelled'.tr());
       case DioExceptionType.connectionError:
-        return ServerFailure(errMessage: 'لا يوجد اتصال بالإنترنت');
+        return ServerFailure(errMessage: 'noInternetConnection'.tr());
       case DioExceptionType.unknown:
-        return ServerFailure(
-          errMessage: 'عذرًا، حدث خطأ ما. يرجى المحاولة مرة أخرى',
-        );
+        return ServerFailure(errMessage: 'unknownError'.tr());
     }
   }
 
@@ -39,18 +38,14 @@ class ServerFailure extends Failure {
     if (statusCode == 404) {
       return ServerFailure(errMessage: response["message"]);
     } else if (statusCode == 500) {
-      return ServerFailure(
-        errMessage: 'هناك مشكلة في الخادم، يرجى المحاولة لاحقًا',
-      );
+      return ServerFailure(errMessage: 'serverProblem'.tr());
     } else if (statusCode == 400 ||
         statusCode == 401 ||
         statusCode == 403 ||
         statusCode == 422) {
       return ServerFailure(errMessage: response["message"]);
     } else {
-      return ServerFailure(
-        errMessage: 'عذرًا، حدث خطأ ما. يرجى المحاولة لاحقًا',
-      );
+      return ServerFailure(errMessage: 'unknownError'.tr());
     }
   }
 }

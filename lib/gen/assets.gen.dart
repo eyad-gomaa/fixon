@@ -21,9 +21,34 @@ class $AssetsIconsGen {
   /// File path: assets/icons/english.png
   AssetGenImage get english => const AssetGenImage('assets/icons/english.png');
 
+  /// File path: assets/icons/icCarModel.png
+  AssetGenImage get icCarModel =>
+      const AssetGenImage('assets/icons/icCarModel.png');
+
+  /// File path: assets/icons/icNotes.svg
+  SvgGenImage get icNotes => const SvgGenImage('assets/icons/icNotes.svg');
+
+  /// File path: assets/icons/icOil.svg
+  SvgGenImage get icOil => const SvgGenImage('assets/icons/icOil.svg');
+
+  /// File path: assets/icons/icSpeed.svg
+  SvgGenImage get icSpeed => const SvgGenImage('assets/icons/icSpeed.svg');
+
+  /// File path: assets/icons/icTransmission.png
+  AssetGenImage get icTransmission =>
+      const AssetGenImage('assets/icons/icTransmission.png');
+
   /// File path: assets/icons/ic_battery_change.svg
   SvgGenImage get icBatteryChange =>
       const SvgGenImage('assets/icons/ic_battery_change.svg');
+
+  /// File path: assets/icons/ic_border_car.svg
+  SvgGenImage get icBorderCar =>
+      const SvgGenImage('assets/icons/ic_border_car.svg');
+
+  /// File path: assets/icons/ic_calendar.svg
+  SvgGenImage get icCalendar =>
+      const SvgGenImage('assets/icons/ic_calendar.svg');
 
   /// File path: assets/icons/ic_car.svg
   SvgGenImage get icCar => const SvgGenImage('assets/icons/ic_car.svg');
@@ -39,11 +64,21 @@ class $AssetsIconsGen {
   /// File path: assets/icons/ic_form.svg
   SvgGenImage get icForm => const SvgGenImage('assets/icons/ic_form.svg');
 
+  /// File path: assets/icons/ic_gift.svg
+  SvgGenImage get icGift => const SvgGenImage('assets/icons/ic_gift.svg');
+
   /// File path: assets/icons/ic_home.svg
   SvgGenImage get icHome => const SvgGenImage('assets/icons/ic_home.svg');
 
   /// File path: assets/icons/ic_lamb.svg
   SvgGenImage get icLamb => const SvgGenImage('assets/icons/ic_lamb.svg');
+
+  /// File path: assets/icons/ic_map_pin.svg
+  SvgGenImage get icMapPin => const SvgGenImage('assets/icons/ic_map_pin.svg');
+
+  /// File path: assets/icons/ic_requested_service.svg
+  SvgGenImage get icRequestedService =>
+      const SvgGenImage('assets/icons/ic_requested_service.svg');
 
   /// File path: assets/icons/ic_settings.svg
   SvgGenImage get icSettings =>
@@ -65,13 +100,23 @@ class $AssetsIconsGen {
   List<dynamic> get values => [
     arabic,
     english,
+    icCarModel,
+    icNotes,
+    icOil,
+    icSpeed,
+    icTransmission,
     icBatteryChange,
+    icBorderCar,
+    icCalendar,
     icCar,
     icCarCare,
     icChangeOil,
     icForm,
+    icGift,
     icHome,
     icLamb,
+    icMapPin,
+    icRequestedService,
     icSettings,
     icTechnicalCheck,
     icTiersCheck,
@@ -85,9 +130,17 @@ class $AssetsImagesGen {
   /// File path: assets/images/apple.png
   AssetGenImage get apple => const AssetGenImage('assets/images/apple.png');
 
+  /// File path: assets/images/dialog_bg.png
+  AssetGenImage get dialogBg =>
+      const AssetGenImage('assets/images/dialog_bg.png');
+
   /// File path: assets/images/empty_notification.svg
   SvgGenImage get emptyNotification =>
       const SvgGenImage('assets/images/empty_notification.svg');
+
+  /// File path: assets/images/error_image.png
+  AssetGenImage get errorImage =>
+      const AssetGenImage('assets/images/error_image.png');
 
   /// File path: assets/images/google.png
   AssetGenImage get google => const AssetGenImage('assets/images/google.png');
@@ -118,6 +171,10 @@ class $AssetsImagesGen {
   AssetGenImage get scaffoldBg =>
       const AssetGenImage('assets/images/scaffold_bg.png');
 
+  /// File path: assets/images/succes_image.png
+  AssetGenImage get succesImage =>
+      const AssetGenImage('assets/images/succes_image.png');
+
   /// File path: assets/images/technician.png
   AssetGenImage get technician =>
       const AssetGenImage('assets/images/technician.png');
@@ -128,7 +185,9 @@ class $AssetsImagesGen {
   /// List of all assets
   List<dynamic> get values => [
     apple,
+    dialogBg,
     emptyNotification,
+    errorImage,
     google,
     logoPng,
     logoSvg,
@@ -137,6 +196,7 @@ class $AssetsImagesGen {
     onboardingImage2,
     onboardingImage3,
     scaffoldBg,
+    succesImage,
     technician,
     user,
   ];

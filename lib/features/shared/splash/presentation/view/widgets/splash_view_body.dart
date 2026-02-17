@@ -1,7 +1,15 @@
+import 'dart:convert';
+
+import 'package:fixon/core/constants/keys.dart';
 import 'package:fixon/core/extensions/context_extension.dart';
 import 'package:fixon/core/extensions/navigation_context_extension.dart';
+import 'package:fixon/core/local_storage_manager/secure_storage_helper.dart';
+import 'package:fixon/core/local_storage_manager/shared_prefrences_helper.dart';
 import 'package:fixon/core/navigation/router_path.dart';
+import 'package:fixon/core/services/service_locator.dart';
+import 'package:fixon/core/utiles/app_logger.dart';
 import 'package:fixon/core/widgets/image/custom_image.dart';
+import 'package:fixon/features/shared/auth/data/models/sign_in_model.dart';
 import 'package:fixon/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -16,8 +24,36 @@ class SplashViewBody extends StatefulWidget {
 class _SplashViewBodyState extends State<SplashViewBody> {
   @override
   void initState() {
-    Future.delayed(3.seconds, () {
-      context.pushNamedAndRemoveUntil(RouterPath.onboardingView, predicate: (_) => false);
+    Future.delayed(3.seconds, () async {
+      getIt<SharedPrefsHelper>().remove(Keys.token);
+      final userData = getIt<SharedPrefsHelper>().getString(Keys.userData);
+      final token = await getIt<SecureStorageHelper>().getString(Keys.token);
+      final authUser = AuthUser.fromJson(jsonDecode(userData ?? "{}"));
+      if (token != null && token.isNotEmpty) {
+        AppLogger.log("token: $token");
+        AppLogger.log("authUser: ${authUser.type}");
+        if (authUser.type == UserType.client) {
+          context.pushNamedAndRemoveUntil(
+            RouterPath.clientBottomNavBar,
+            predicate: (_) => false,
+          );
+        } else if (authUser.type == UserType.technician) {
+          context.pushNamedAndRemoveUntil(
+            RouterPath.technicanBottomNavBar,
+            predicate: (_) => false,
+          );
+        }
+      } else {
+        getIt<SharedPrefsHelper>().getBool(Keys.showOnboarding) ?? true
+            ? context.pushNamedAndRemoveUntil(
+                RouterPath.onboardingView,
+                predicate: (_) => false,
+              )
+            : context.pushNamedAndRemoveUntil(
+                RouterPath.signInView,
+                predicate: (_) => false,
+              );
+      }
     });
     super.initState();
   }

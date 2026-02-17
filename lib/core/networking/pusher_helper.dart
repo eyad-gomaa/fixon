@@ -1,8 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
-import 'package:dio/dio.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:fixon/core/networking/api_service.dart';
-import 'package:fixon/core/utiles/logger.dart';
 import 'package:pusher_channels_flutter/pusher_channels_flutter.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
@@ -19,8 +18,8 @@ class PusherHelper {
     );
   }
 
-  static final apiKey = dotenv.env['pusher_key']!;
-  static const apiCluster = "eu";
+  static final apiKey = dotenv.env['PUSHER_APP_KEY']!;
+  static final apiCluster = dotenv.env['PUSHER_APP_CLUSTER'] ?? 'eu';
   Future<void> initPusher() async {
     try {
       _roomEventsController = StreamController<PusherEvent>.broadcast();
@@ -38,59 +37,67 @@ class PusherHelper {
         onAuthorizer: onAuthorizer,
       );
       await pusher.connect();
-      Logger.pusher("Pusher initialized");
+      print("Pusher initialized");
     } catch (e) {
-      Logger.error("PUSHER ERROR", "Pusher", e);
+      print("PUSHER ERROR: $e");
     }
   }
 
   Future<void> subscribeToChannel(String channelName) async {
-    await pusher.subscribe(channelName: "presence-clan.$channelName");
+    await pusher.subscribe(channelName: channelName);
   }
 
   void onEvent(PusherEvent event) {
-    Logger.pusher("Event received: ${event.eventName}");
-    Logger.pusher("Event data: ${event.data}");
+    print("Event received: ${event.eventName}");
+    print("Event data: ${event.data}");
     try {
       _roomEventsController.add(event);
     } catch (e) {
-      Logger.error("error adding event to stream", "Pusher", e);
+      print("error adding event to stream $e");
     }
   }
 
   void onError(String message, int? code, dynamic e) {}
 
   void onSubscriptionError(String channelName, dynamic error) {
-    Logger.error(
-      "Subscription error on channel: $channelName",
-      "Pusher",
-      error,
-    );
+    print("Subscription error on channel: $channelName, Error: $error");
   }
 
   void onMemberRemoved(String channelName, PusherMember member) {
-    Logger.pusher("Member removed from channel $channelName: ${member.userId}");
+    print("Member removed from channel $channelName: ${member.userId}");
+    _roomEventsController.add(
+      PusherEvent(
+        eventName: 'member_removed',
+        data: member.userInfo,
+        channelName: channelName,
+      ),
+    );
   }
 
   void onMemberAdded(String channelName, PusherMember member) {
     try {
-      Logger.pusher("Member added to channel $channelName: ${member.userInfo}");
+      _roomEventsController.add(
+        PusherEvent(
+          eventName: 'member_added',
+          data: member.userInfo,
+          channelName: channelName,
+        ),
+      );
+      print("Member added to channel $channelName: ${member.userInfo}");
     } on Exception catch (e) {
-      Logger.error("error parsing user model in add member", "Pusher", e);
+      print("error parsing user model in add member $e");
     }
   }
 
   void onConnectionStateChange(String currentState, String? previousState) {
-    Logger.pusher("Connection state changed: $currentState");
+    print("Connection state changed: $currentState");
     if (previousState != null) {}
   }
 
   void onSubscriptionSucceeded(String channelName, dynamic data) {
-    Logger.pusher(
-      "Subscription succeeded for channel: $channelName, Data: $data",
-    );
+    print("Subscription succeeded for channel: $channelName, Data: $data");
     try {} catch (e) {
-      Logger.error("Subscription success error", "Pusher", e);
+      print("errrrr: $e");
     }
   }
 
@@ -100,19 +107,16 @@ class PusherHelper {
     dynamic options,
   ) async {
     try {
-      Logger.pusher("channelName $channelName, socketId $socketId");
-      var result = await apiService.post(
-        endPoint: "/broadcasting/auth",
-        baseUrl: "https://kingdomofsteps.com",
-        data: FormData.fromMap({
-          "socket_id": socketId,
-          "channel_name": channelName,
-        }),
+      print("channelName $channelName,,,,, socketId $socketId");
+      var result = await apiService.request(
+        endPoint: "https://m.mehnaa.com/broadcasting/auth",
+        method: RequestMethod.post,
+        data: {"socket_id": socketId, "channel_name": channelName},
       );
-      Logger.pusher("result body $result");
+      print("result body $result");
       return result;
     } on Exception catch (e) {
-      Logger.error("result body error", "Pusher", e);
+      print("result body ${e.toString()}");
     }
   }
 
@@ -120,7 +124,7 @@ class PusherHelper {
     await for (var event in roomEventsStream) {
       if (event.eventName == eventName) {
         var data = jsonDecode(event.data);
-        Logger.pusher("Event data: $data");
+        print("daaaata $data");
         yield data;
       }
     }
@@ -128,5 +132,13 @@ class PusherHelper {
 
   Future<void> dispose() async {
     await pusher.disconnect();
+  }
+
+  int? getCurrentUserCount(String channelName) {
+    try {
+      return pusher.getChannel(channelName)?.members.length;
+    } catch (e) {
+      print("error getting current user $e");
+    }
   }
 }

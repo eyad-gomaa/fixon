@@ -21,27 +21,26 @@ class OnboardingScreen extends StatelessWidget {
       children: [
         Spacer(),
         SizedBox(
-          height: context.height * 0.3,
-          child: CustomImage(
-            image: onboardingModel.image,
-            fit: BoxFit.scaleDown,
-          ),
+          height: context.height * 0.25,
+          child: CustomImage(image: onboardingModel.image, fit: BoxFit.contain),
         ),
-        Spacer(),
+        24.height,
         Expanded(
           child:
               Column(
                     children: [
                       Text(
                         onboardingModel.title,
-                        style: Theme.of(context).textTheme.headlineMedium,
+                        style: Theme.of(
+                          context,
+                        ).textTheme.headlineMedium?.copyWith(fontSize: 20),
                         textAlign: TextAlign.center,
                       ),
                       24.height,
                       Text(
                         onboardingModel.description,
                         style: Theme.of(context).textTheme.titleLarge!.copyWith(
-                          fontSize: 20,
+                          fontSize: 18,
                           fontWeight: FontWeight.w400,
                           color: Colors.black.withValues(alpha: 0.4),
                         ),

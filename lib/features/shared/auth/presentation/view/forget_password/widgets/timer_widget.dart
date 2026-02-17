@@ -11,7 +11,7 @@ class TimerWidget extends StatefulWidget {
   });
   final TimerController controller;
 
-  final void Function()? onTimerFinished;
+  final void Function(bool allowResend)? onTimerFinished;
   @override
   State<TimerWidget> createState() => _TimerWidgetState();
 }
@@ -44,7 +44,7 @@ class _TimerWidgetState extends State<TimerWidget> {
       } else {
         t.cancel();
         if (widget.onTimerFinished != null) {
-          widget.onTimerFinished!();
+          widget.onTimerFinished!(true);
         }
       }
     });
@@ -59,6 +59,9 @@ class _TimerWidgetState extends State<TimerWidget> {
     stopTimer();
     timerSeconds = widget.controller.initialSeconds;
     startTimer();
+    if (widget.onTimerFinished != null) {
+      widget.onTimerFinished!(false);
+    }
   }
 
   @override

@@ -5,6 +5,7 @@ import 'package:fixon/core/manager/theme_manager/light_theme.dart';
 import 'package:fixon/core/navigation/router_path.dart';
 import 'package:fixon/core/widgets/buttons/primary_button.dart';
 import 'package:fixon/core/widgets/fields/custom_text_field.dart';
+import 'package:fixon/features/shared/auth/data/models/otp_view_arguments.dart';
 import 'package:flutter/material.dart';
 
 class ForgetPasswordViewBody extends StatelessWidget {
@@ -28,12 +29,22 @@ class ForgetPasswordViewBody extends StatelessWidget {
                 textAlign: TextAlign.center,
               ),
               64.height,
-              CustomTextField(hint: "phone".tr(), label: "phone".tr()),
+              CustomTextField(
+                hint: "phone".tr(),
+                label: "phone".tr(),
+                keyboardType: TextInputType.phone,
+              ),
               56.height,
               PrimaryButton(
                 text: "send".tr(),
                 onPressed: () {
-                  context.pushNamed(RouterPath.forgetPasswordOtpView);
+                  context.pushNamed(
+                    RouterPath.oOtpView,
+                    arguments: OtpViewArguments(
+                      type: OtpViewType.verifyPhone,
+                      phone: "",
+                    ),
+                  );
                 },
               ),
             ],

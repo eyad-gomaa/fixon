@@ -1,17 +1,15 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:fixon/core/extensions/gap_extension.dart';
-import 'package:fixon/core/manager/assets_manager/image_manager.dart';
-import 'package:fixon/core/manager/color_manager/color_manager.dart';
 import 'package:fixon/core/manager/theme_manager/light_theme.dart';
-import 'package:fixon/core/widgets/banners.dart';
-import 'package:fixon/core/widgets/image/custom_image.dart';
-import 'package:fixon/core/widgets/painters/dotted_border_painter.dart';
 import 'package:fixon/features/client/cars/presentation/view/widgets/car_card.dart';
-import 'package:fixon/gen/assets.gen.dart';
+import 'package:fixon/features/client/home/data/models/car_model.dart';
+import 'package:fixon/features/client/home/presentation/manager/cubit/home_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class MyCarsSection extends StatelessWidget {
-  const MyCarsSection({super.key});
+  const MyCarsSection({super.key, required this.cars});
+  final List<CarModel> cars;
 
   @override
   Widget build(BuildContext context) {
@@ -21,17 +19,25 @@ class MyCarsSection extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text("my_cars".tr(), style: Theme.of(context).textTheme.titleLarge),
-            Text(
-              "show_more".tr(),
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                color: ThemeManager.getSubTextTheme(context).color,
-                fontWeight: FontWeight.w400,
+            GestureDetector(
+              onTap: () {
+                context.read<HomeCubit>().pageController.jumpToPage(1);
+              },
+              child: Text(
+                "show_more".tr(),
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  color: ThemeManager.getSubTextTheme(context).color,
+                  fontWeight: FontWeight.w400,
+                ),
               ),
             ),
           ],
         ),
         16.height,
-        Row(children: [CarCard(), 16.width, CarCard()]),
+        Row(
+          spacing: 16,
+          children: cars.map((e) => Expanded(child: CarCard(car: e))).toList(),
+        ),
       ],
     );
   }

@@ -5,9 +5,10 @@ class RouterPath {
   static const String signInView = "/sign-in";
   static const String signUpView = "/sign-up";
   static const String forgetPasswordView = "/forget-password";
-  static const String forgetPasswordOtpView = "/forget-password-otp";
+  static const String oOtpView = "/forget-password-otp";
   static const String assignPasswordView = "/assign-password";
   static const String clientBottomNavBar = "/client-bottom-nav-bar";
+  static const String technicanBottomNavBar = "/technican-bottom-nav-bar";
   static const String myCarsView = "/my-cars";
   static const String changeLanguageView = "/change-language";
   static const String carDetailsView = "/car-details";
@@ -18,4 +19,12 @@ class RouterPath {
   static const String notificationsView = "/notifications";
   static const String changePasswordView = "/change-password";
   static const String contactUsView = "/contact-us";
+  static const String technicanServiceView = "/technican-service";
+  static const String addServiceConditionView = "/add-service-condition";
+  static const String serviceView = "/service";
+  static const String selectCarView = "/select-car";
+  static const String selectServiceDetailsView = "/select-service-details";
+  static const String previewServicePaymentView = "/preview-service-payment";
+  static const String historyDetailsView = "/history-details";
+  static const String addPhoneView = "/add-phone";
 }

@@ -118,7 +118,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
 
   Container _buildCountryCodePicker(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 10, vertical: 15),
+      padding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
       decoration: BoxDecoration(
         color: ColorManager.white,
         borderRadius: BorderRadius.circular(8),

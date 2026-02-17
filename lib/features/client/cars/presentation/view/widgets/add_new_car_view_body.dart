@@ -1,116 +1,274 @@
+import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:fixon/core/extensions/gap_extension.dart';
+import 'package:fixon/core/extensions/navigation_context_extension.dart';
 import 'package:fixon/core/extensions/padding_widget_extension.dart';
 import 'package:fixon/core/manager/color_manager/color_manager.dart';
+import 'package:fixon/core/utiles/cubit/cubit_states.dart';
+import 'package:fixon/core/utiles/error_helper.dart';
+import 'package:fixon/core/utiles/progress_helper.dart';
+import 'package:fixon/core/utiles/toast_helper.dart';
 import 'package:fixon/core/widgets/base_image_picker.dart';
 import 'package:fixon/core/widgets/buttons/primary_button.dart';
+import 'package:fixon/core/widgets/dialogs/custom_dialog.dart';
 import 'package:fixon/core/widgets/fields/custom_text_field.dart';
 import 'package:fixon/core/widgets/fields/custom_drop_down.dart';
 import 'package:fixon/core/widgets/fields/fake_field.dart';
 import 'package:fixon/core/widgets/image/custom_image.dart';
+import 'package:fixon/features/client/cars/data/models/add_car_model.dart';
+import 'package:fixon/features/client/cars/presentation/manager/cars_cubit/cars_cubit.dart';
+import 'package:fixon/features/client/cars/presentation/manager/cars_cubit/cars_state.dart';
 import 'package:fixon/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' as DialogHelper;
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 
-class AddNewCarViewBody extends StatelessWidget {
+class AddNewCarViewBody extends StatefulWidget {
   const AddNewCarViewBody({super.key});
 
   @override
+  State<AddNewCarViewBody> createState() => _AddNewCarViewBodyState();
+}
+
+class _AddNewCarViewBodyState extends State<AddNewCarViewBody> {
+  final TextEditingController imageController = TextEditingController();
+  final TextEditingController brandController = TextEditingController();
+  final TextEditingController manufactureYearController =
+      TextEditingController();
+  final TextEditingController transmissionController = TextEditingController();
+  final TextEditingController mileageController = TextEditingController();
+  final TextEditingController engineCapacityController =
+      TextEditingController();
+
+  @override
+  void dispose() {
+    super.dispose();
+    imageController.dispose();
+    brandController.dispose();
+    manufactureYearController.dispose();
+    transmissionController.dispose();
+    mileageController.dispose();
+    engineCapacityController.dispose();
+  }
+
+  bool validateForm() {
+    if (imageController.text.isEmpty) {
+      ToastHelper.showToast(
+        "must_add_car_image".tr(),
+        contentType: ContentType.warning,
+      );
+      return false;
+    }
+    if (brandController.text.isEmpty) {
+      ToastHelper.showToast(
+        "must_add_brand".tr(),
+        contentType: ContentType.warning,
+      );
+      return false;
+    }
+    if (manufactureYearController.text.isEmpty) {
+      ToastHelper.showToast(
+        "must_add_manufacture_year".tr(),
+        contentType: ContentType.warning,
+      );
+      return false;
+    }
+    if (transmissionController.text.isEmpty) {
+      ToastHelper.showToast(
+        "must_add_transmission".tr(),
+        contentType: ContentType.warning,
+      );
+      return false;
+    }
+    if (mileageController.text.isEmpty) {
+      ToastHelper.showToast(
+        "must_add_mileage".tr(),
+        contentType: ContentType.warning,
+      );
+      return false;
+    }
+    if (engineCapacityController.text.isEmpty) {
+      ToastHelper.showToast(
+        "must_add_engine_capacity".tr(),
+        contentType: ContentType.warning,
+      );
+      return false;
+    }
+    return true;
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: SingleChildScrollView(
-        child: Column(
-          spacing: 16,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            BaseImagePicker(
-              types: [BaseImagePickerType.gallery],
-              imageNumber: BaseImagePickerNumber.multiple,
-              child: FakeField(
-                prefixIcon: Icon(
-                  Icons.image_outlined,
-                  color: ColorManager.subText,
+    return BlocConsumer<CarsCubit, CarsState>(
+      listener: (context, state) {
+        if (state.addCarState == CubitState.loading) {
+          ProgressHelper.show();
+        }
+        if (state.addCarState == CubitState.success) {
+          ProgressHelper.hide();
+          context.pop();
+          CustomDialog.showSuccessDialog(
+            context: context,
+            title: "car_added_successfully".tr(),
+            message: "car_added_successfully_description".tr(),
+          );
+        }
+      },
+      builder: (context, state) {
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: SingleChildScrollView(
+            child: Column(
+              spacing: 16,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                BaseImagePicker(
+                  types: [
+                    BaseImagePickerType.gallery,
+                    BaseImagePickerType.camera,
+                  ],
+                  imageNumber: BaseImagePickerNumber.single,
+                  child: FakeField(
+                    prefixIcon: Icon(
+                      Icons.image_outlined,
+                      color: ColorManager.subText,
+                    ),
+                    hint: "add_image".tr(),
+                    label: "car_image".tr(),
+                  ),
+                  onImagePicked: (value) {
+                    if (value.isNotEmpty) {
+                      setState(() {
+                        imageController.text = value.first;
+                      });
+                    } else {
+                      setState(() {
+                        imageController.text = "";
+                      });
+                    }
+                  },
                 ),
-                hint: "إضافة صورة",
-                label: "صورة السيارة",
-              ),
-            ),
-            CustomTextField(hint: "الماركة", label: "الماركة"),
-            CustomDropDown(
-              items: List.generate(
-                DateTime.now().year - 1800 + 1,
-                (index) => CustomDropDownItem(
-                  title: "${1800 + index}",
-                  value: "${1800 + index}",
+                CustomTextField(
+                  hint: "brand".tr(),
+                  label: "brand".tr(),
+                  controller: brandController,
                 ),
-              ).reversed.toList(),
-              hint: "قم باختيار سنة الصنع",
-              label: "سنة الصنع",
-              onChanged: (item) {},
-            ),
-            CustomDropDown(
-              items: [
-                CustomDropDownItem(
-                  title: "ناقل حركة أوتوماتيكي",
-                  value: "ناقل حركة أوتوماتيكي",
+                CustomDropDown(
+                  value: manufactureYearController.text,
+                  items: List.generate(
+                    DateTime.now().year - 1800 + 1,
+                    (index) => CustomDropDownItem(
+                      title: "${1800 + index}",
+                      value: "${1800 + index}",
+                    ),
+                  ).reversed.toList(),
+                  hint: "select_manufacture_year".tr(),
+                  label: "manufacture_year".tr(),
+                  onChanged: (item) {
+                    setState(() {
+                      manufactureYearController.text = item.value;
+                    });
+                  },
                 ),
-                CustomDropDownItem(
-                  title: "ناقل حركة يدوي",
-                  value: "ناقل حركة يدوي",
+                CustomDropDown(
+                  value: transmissionController.text == "automatic"
+                      ? "transmission_automatic".tr()
+                      : transmissionController.text == "manual" ? "transmission_manual".tr() : "",
+                  items: [
+                    CustomDropDownItem(
+                      title: "transmission_automatic".tr(),
+                      value: "automatic",
+                    ),
+                    CustomDropDownItem(
+                      title: "transmission_manual".tr(),
+                      value: "manual",
+                    ),
+                  ],
+
+                  hint: "select_transmission".tr(),
+                  label: "transmission".tr(),
+                  onChanged: (item) {
+                    setState(() {
+                      transmissionController.text = item.value;
+                    });
+                  },
+                ),
+                CustomTextField(
+                  hint: "12000",
+                  label: "mileage_count".tr(),
+                  keyboardType: TextInputType.number,
+                  controller: mileageController,
+                  suffixIcon: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Container(
+                        width: 1,
+                        height: 18,
+                        color: ColorManager.border,
+                      ),
+                      8.width,
+                      Text(
+                        "km".tr(),
+                        style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                          fontWeight: FontWeight.bold,
+                          color: ColorManager.subText,
+                        ),
+                      ),
+                    ],
+                  ).paddingHorizontal(12),
+                ),
+                CustomTextField(
+                  hint: "1.2",
+                  label: "engine_capacity".tr(),
+                  keyboardType: TextInputType.number,
+                  controller: engineCapacityController,
+                  suffixIcon: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Container(
+                        width: 1,
+                        height: 18,
+                        color: ColorManager.border,
+                      ),
+                      8.width,
+                      Text(
+                        "liter".tr(),
+                        style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                          fontWeight: FontWeight.bold,
+                          color: ColorManager.subText,
+                        ),
+                      ),
+                    ],
+                  ).paddingHorizontal(12),
+                ),
+                20.height,
+                PrimaryButton(
+                  text: "confirm".tr(),
+                  onPressed: () {
+                    if (validateForm()) {
+                      context.read<CarsCubit>().addCar(
+                        AddCarModel(
+                          image: imageController.text,
+                          brand: brandController.text,
+                          manufactureYear: int.parse(
+                            manufactureYearController.text,
+                          ),
+                          transmission: transmissionController.text,
+                          mileage: int.parse(mileageController.text),
+                          engineCapacity: engineCapacityController.text,
+                        ),
+                      );
+                    }
+                  },
                 ),
               ],
-              hint: "قم باختيار ناقل الحركة",
-              label: "ناقل الحركة",
-              onChanged: (item) {},
             ),
-            CustomTextField(
-              hint: "12000",
-              label: "عدد الكيلومترات",
-              keyboardType: TextInputType.number,
-
-              suffixIcon: Row(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  Container(width: 1, height: 18, color: ColorManager.border),
-                  8.width,
-                  Text(
-                    "km",
-                    style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: ColorManager.subText,
-                    ),
-                  ),
-                ],
-              ).paddingHorizontal(12),
-            ),
-            CustomTextField(
-              hint: "1.2",
-              label: "سعة المحرك",
-              keyboardType: TextInputType.number,
-
-              suffixIcon: Row(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  Container(width: 1, height: 18, color: ColorManager.border),
-                  8.width,
-                  Text(
-                    "لتر",
-                    style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: ColorManager.subText,
-                    ),
-                  ),
-                ],
-              ).paddingHorizontal(12),
-            ),
-            20.height,
-            PrimaryButton(text: "confirm".tr()),
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     );
   }
 }

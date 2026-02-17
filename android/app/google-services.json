@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "243110209503",
+    "project_id": "fixon-5f803",
+    "storage_bucket": "fixon-5f803.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:243110209503:android:f676c9f1caa2d9ecf9c66a",
+        "android_client_info": {
+          "package_name": "com.example.fixon"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "243110209503-knep4m5o32sfli16sl6s16hi00vjqu84.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCmivuRl5h9-ng04JRIZJmVn4zKbQuVUXA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "243110209503-knep4m5o32sfli16sl6s16hi00vjqu84.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

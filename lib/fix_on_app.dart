@@ -11,6 +11,7 @@ class FixOnApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      navigatorKey: AppRouter.navigatorKey,
       debugShowCheckedModeBanner: false,
       initialRoute: RouterPath.splashView,
       onGenerateRoute: AppRouter().generateRoute,

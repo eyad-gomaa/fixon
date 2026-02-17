@@ -10,28 +10,38 @@ import 'package:fixon/core/widgets/base_image_picker.dart';
 import 'package:fixon/core/widgets/buttons/primary_button.dart';
 import 'package:fixon/core/widgets/image/custom_image.dart';
 
-class CustomDropDown extends StatelessWidget {
+class CustomDropDown extends StatefulWidget {
   const CustomDropDown({
     super.key,
     required this.items,
     this.hint,
     this.label,
+    this.value,
     required this.onChanged,
   });
   final List<CustomDropDownItem> items;
   final String? hint;
   final String? label;
+  final String? value;
   final Function(CustomDropDownItem) onChanged;
+
+  @override
+  State<CustomDropDown> createState() => _CustomDropDownState();
+}
+
+class _CustomDropDownState extends State<CustomDropDown> {
+  final ExpansibleController controller = ExpansibleController();
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (label != null) ...[
-          Text(label!, style: Theme.of(context).textTheme.titleMedium),
+        if (widget.label != null) ...[
+          Text(widget.label!, style: Theme.of(context).textTheme.titleMedium),
           10.height,
         ],
         ExpansionTile(
+          controller: controller,
           minTileHeight: 0,
           tilePadding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           shape: RoundedRectangleBorder(
@@ -43,10 +53,14 @@ class CustomDropDown extends StatelessWidget {
             side: BorderSide(color: ColorManager.border),
           ),
           title: Text(
-            hint ?? "",
+            widget.value?.isEmpty ?? true
+                ? widget.hint ?? ""
+                : widget.value ?? "",
             style: Theme.of(context).textTheme.bodySmall!.copyWith(
               fontWeight: FontWeight.bold,
-              color: ColorManager.subText,
+              color: widget.value?.isEmpty ?? true
+                  ? ColorManager.subText
+                  : null,
             ),
           ),
 
@@ -57,7 +71,7 @@ class CustomDropDown extends StatelessWidget {
                 child: Column(
                   children: [
                     Divider(color: ColorManager.border, height: 0.5),
-                    ...items
+                    ...widget.items
                         .map(
                           (item) => ListTile(
                             contentPadding: EdgeInsets.symmetric(
@@ -71,7 +85,10 @@ class CustomDropDown extends StatelessWidget {
                             tileColor: ColorManager.white,
                             titleAlignment: ListTileTitleAlignment.center,
                             title: Text(item.title),
-                            onTap: () => onChanged(item),
+                            onTap: () {
+                              controller.collapse();
+                              widget.onChanged(item);
+                            },
                             shape: Border(
                               bottom: BorderSide(
                                 color: ColorManager.border,
@@ -115,30 +132,6 @@ class CustomDropDown extends StatelessWidget {
       ],
     );
   }
-
-  // OutlineInputBorder _buildOutlinedInputPorder() {
-  //   return OutlineInputBorder(
-  //     borderSide: BorderSide(color: ColorManager.border),
-  //     borderRadius: BorderRadius.circular(8),
-  //   );
-  // }
-
-  // InputDecoration _buildInputDecoration(BuildContext context, String? hint) {
-  //   return InputDecoration(
-  //     hintText: hint,
-  //     border: _buildOutlinedInputPorder(),
-  //     enabledBorder: _buildOutlinedInputPorder(),
-  //     focusedBorder: _buildOutlinedInputPorder(),
-  //     errorBorder: _buildOutlinedInputPorder(),
-  //     focusedErrorBorder: _buildOutlinedInputPorder(),
-  //     disabledBorder: _buildOutlinedInputPorder(),
-  //     filled: true,
-  //     fillColor: ColorManager.white,
-  //     hintStyle: Theme.of(
-  //       context,
-  //     ).textTheme.titleMedium!.copyWith(color: ColorManager.subText),
-  //   );
-  // }
 }
 
 class CustomDropDownItem {

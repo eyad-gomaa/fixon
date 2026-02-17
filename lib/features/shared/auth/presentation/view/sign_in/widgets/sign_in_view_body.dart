@@ -1,14 +1,25 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fixon/core/constants/keys.dart';
 import 'package:fixon/core/extensions/context_extension.dart';
 import 'package:fixon/core/extensions/gap_extension.dart';
 import 'package:fixon/core/extensions/navigation_context_extension.dart';
+import 'package:fixon/core/local_storage_manager/secure_storage_helper.dart';
+import 'package:fixon/core/local_storage_manager/shared_prefrences_helper.dart';
 import 'package:fixon/core/manager/color_manager/color_manager.dart';
 import 'package:fixon/core/navigation/router_path.dart';
+import 'package:fixon/core/services/service_locator.dart';
+import 'package:fixon/core/utiles/cubit/base_bloc_consumer.dart';
 import 'package:fixon/core/widgets/buttons/primary_button.dart';
 import 'package:fixon/core/widgets/fields/custom_text_field.dart';
 import 'package:fixon/core/widgets/image/custom_image.dart';
+import 'package:fixon/features/shared/auth/data/models/otp_view_arguments.dart';
+import 'package:fixon/features/shared/auth/presentation/manager/sign_in_cubit/sign_in_cubit.dart';
+import 'package:fixon/features/shared/auth/presentation/manager/sign_in_cubit/sign_in_state.dart';
+import 'package:fixon/features/shared/auth/presentation/view/social/social_login.dart';
 import 'package:fixon/gen/assets.gen.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class SignInViewBody extends StatelessWidget {
   const SignInViewBody({super.key});
@@ -31,32 +42,9 @@ class SignInViewBody extends StatelessWidget {
               style: Theme.of(context).textTheme.headlineSmall,
             ),
             44.height,
-            CustomTextField(hint: "email".tr(), label: "email".tr()),
-            12.height,
-            CustomTextField(
-              hint: "password".tr(),
-              label: "password".tr(),
-              isPassword: true,
-            ),
-            12.height,
-            Align(
-              alignment: Alignment.centerRight,
-              child: TextButton(
-                child: Text(
-                  "forget_password".tr(),
-                  style: Theme.of(context).textTheme.titleSmall,
-                ),
-                onPressed: () {
-                  context.pushNamed(RouterPath.forgetPasswordView);
-                },
-              ),
-            ),
-            20.height,
-            PrimaryButton(onPressed: () {
-              context.pushNamed(RouterPath.clientBottomNavBar);
-            }, text: "sign_in".tr()),
+            SignInForm(),
             32.height,
-            SocialAuth(),
+            SocialLogin(),
             40.height,
             Text.rich(
               TextSpan(
@@ -94,86 +82,123 @@ class SignInViewBody extends StatelessWidget {
   }
 }
 
-class SocialAuth extends StatelessWidget {
-  const SocialAuth({super.key});
+class SignInForm extends StatefulWidget {
+  const SignInForm({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Row(
-          children: [
-            Expanded(
-              child: Divider(
-                indent: 20,
-                endIndent: 20,
-                color: ColorManager.subText,
-              ),
-            ),
-            Text(
-              "or".tr(),
-              style: Theme.of(
-                context,
-              ).textTheme.titleSmall?.copyWith(color: ColorManager.subText),
-            ),
-            Expanded(
-              child: Divider(
-                indent: 20,
-                endIndent: 20,
-                color: ColorManager.subText,
-              ),
-            ),
-          ],
-        ),
-        24.height,
-        Row(children: [GoogleSignUp(), 12.width, AppleSignUp()]),
-      ],
-    );
-  }
+  State<SignInForm> createState() => _SignInFormState();
 }
 
-class GoogleSignUp extends StatelessWidget {
-  const GoogleSignUp({super.key});
-
+class _SignInFormState extends State<SignInForm> {
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+  final TextEditingController phoneController = TextEditingController(
+    text: kDebugMode ? '01505356140' : '',
+  );
+  final TextEditingController passwordController = TextEditingController(
+    text: kDebugMode ? '12345678' : '',
+  );
+  final TextEditingController countryCodeController = TextEditingController(
+    text: kDebugMode ? '+20' : '',
+  );
   @override
-  Widget build(BuildContext context) {
-    return Expanded(
-      child: Container(
-        decoration: BoxDecoration(
-          color: ColorManager.white,
-          borderRadius: BorderRadius.circular(8),
-        ),
-        padding: EdgeInsets.symmetric(vertical: 12),
-        child: CustomImage(
-          image: Assets.images.google.path,
-          height: 24,
-          width: 24,
-          fit: BoxFit.scaleDown,
-        ),
-      ),
-    );
+  void dispose() {
+    phoneController.dispose();
+    passwordController.dispose();
+    countryCodeController.dispose();
+    super.dispose();
   }
-}
-
-class AppleSignUp extends StatelessWidget {
-  const AppleSignUp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: Container(
-        decoration: BoxDecoration(
-          color: Colors.black,
-          borderRadius: BorderRadius.circular(8),
-        ),
-        padding: EdgeInsets.symmetric(vertical: 12),
-        child: CustomImage(
-          image: Assets.images.apple.path,
-          height: 24,
-          width: 24,
-          fit: BoxFit.scaleDown,
-        ),
-      ),
+    return BaseBlocConsumer<SignInCubit, SignInState>(
+      onSuccess: (state) async {
+        if (state.signInModel?.isVerified == true) {
+          getIt<SecureStorageHelper>().setString(
+            Keys.token,
+            state.signInModel?.token ?? '',
+          );
+          getIt<SecureStorageHelper>().setString(
+            Keys.userType,
+            state.signInModel?.user.type?.name ?? '',
+          );
+          getIt<SharedPrefsHelper>().setBool(Keys.isGuest, false);
+          if (state.signInModel?.user.type == UserType.client) {
+            context.pushNamed(RouterPath.clientBottomNavBar);
+          } else {
+            context.pushNamed(RouterPath.technicanBottomNavBar);
+          }
+        } else {
+          context.pushNamed(
+            RouterPath.oOtpView,
+            arguments: OtpViewArguments(
+              type: OtpViewType.verifyPhone,
+              phone: state.signInModel?.user.phone,
+            ),
+          );
+        }
+      },
+      builder: (context, state) {
+        return Form(
+          key: formKey,
+          child: Column(
+            children: [
+              CustomTextField(
+                hint: "phone".tr(),
+                label: "phone".tr(),
+                controller: phoneController,
+                keyboardType: TextInputType.phone,
+                countryCodeController: countryCodeController,
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return "phone_is_required".tr();
+                  }
+                  return null;
+                },
+              ),
+              12.height,
+              CustomTextField(
+                hint: "password".tr(),
+                label: "password".tr(),
+                isPassword: true,
+                controller: passwordController,
+
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return "password_is_required".tr();
+                  }
+                  return null;
+                },
+              ),
+              12.height,
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  child: Text(
+                    "forget_password".tr(),
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
+                  onPressed: () {
+                    context.pushNamed(RouterPath.forgetPasswordView);
+                  },
+                ),
+              ),
+              20.height,
+              PrimaryButton(
+                onPressed: () {
+                  if (formKey.currentState!.validate()) {
+                    context.read<SignInCubit>().signIn(
+                      countryCodeController.text,
+                      phoneController.text,
+                      passwordController.text,
+                    );
+                  }
+                },
+                text: "sign_in".tr(),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }
