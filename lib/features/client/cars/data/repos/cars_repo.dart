@@ -1,8 +1,4 @@
-import 'dart:ffi';
-import 'dart:io';
-
 import 'package:dartz/dartz.dart';
-import 'package:easy_localization/easy_localization.dart';
 import 'package:fixon/core/networking/api_service.dart';
 import 'package:fixon/features/client/cars/data/models/add_car_model.dart';
 import 'package:fixon/features/client/home/data/models/car_model.dart';

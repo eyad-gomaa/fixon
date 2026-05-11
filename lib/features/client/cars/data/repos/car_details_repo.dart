@@ -18,4 +18,20 @@ class CarDetailsRepo {
       return Left(e.toString());
     }
   }
+
+  Future<Either<String, void>> updateMileage({
+    required int carId,
+    required int mileage,
+  }) async {
+    try {
+      await apiService.request(
+        endPoint: '/client/cars/$carId',
+        method: RequestMethod.patch,
+        data: {'mileage': mileage},
+      );
+      return const Right(null);
+    } catch (e) {
+      return Left(e.toString());
+    }
+  }
 }

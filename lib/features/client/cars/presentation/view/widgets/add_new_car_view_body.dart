@@ -14,15 +14,11 @@ import 'package:fixon/core/widgets/dialogs/custom_dialog.dart';
 import 'package:fixon/core/widgets/fields/custom_text_field.dart';
 import 'package:fixon/core/widgets/fields/custom_drop_down.dart';
 import 'package:fixon/core/widgets/fields/fake_field.dart';
-import 'package:fixon/core/widgets/image/custom_image.dart';
 import 'package:fixon/features/client/cars/data/models/add_car_model.dart';
 import 'package:fixon/features/client/cars/presentation/manager/cars_cubit/cars_cubit.dart';
 import 'package:fixon/features/client/cars/presentation/manager/cars_cubit/cars_state.dart';
-import 'package:fixon/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/material.dart' as DialogHelper;
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:image_picker/image_picker.dart';
 
 class AddNewCarViewBody extends StatefulWidget {
   const AddNewCarViewBody({super.key});
@@ -114,6 +110,10 @@ class _AddNewCarViewBodyState extends State<AddNewCarViewBody> {
             message: "car_added_successfully_description".tr(),
           );
         }
+        if (state.addCarState == CubitState.error) {
+          ProgressHelper.hide();
+          ErrorHelper.showErrorDialog(message: state.message ?? '');
+        }
       },
       builder: (context, state) {
         return Padding(
@@ -174,7 +174,9 @@ class _AddNewCarViewBodyState extends State<AddNewCarViewBody> {
                 CustomDropDown(
                   value: transmissionController.text == "automatic"
                       ? "transmission_automatic".tr()
-                      : transmissionController.text == "manual" ? "transmission_manual".tr() : "",
+                      : transmissionController.text == "manual"
+                      ? "transmission_manual".tr()
+                      : "",
                   items: [
                     CustomDropDownItem(
                       title: "transmission_automatic".tr(),

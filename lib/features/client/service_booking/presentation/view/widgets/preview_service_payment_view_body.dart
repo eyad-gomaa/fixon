@@ -8,6 +8,7 @@ import 'package:fixon/core/widgets/image/custom_image.dart';
 import 'package:fixon/features/client/service_booking/data/models/service_booking_model.dart';
 import 'package:fixon/features/client/service_booking/presentation/manager/service_booking/service_booking_cubit.dart';
 import 'package:fixon/features/client/service_booking/presentation/manager/service_booking/service_booking_state.dart';
+import 'package:fixon/features/client/service_booking/presentation/view/widgets/payment_method_option.dart';
 import 'package:fixon/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -27,6 +28,7 @@ class PreviewServicePaymentViewBody extends StatefulWidget {
 class _PreviewServicePaymentViewBodyState
     extends State<PreviewServicePaymentViewBody> {
   final TextEditingController couponController = TextEditingController();
+  String _selectedPaymentMethod = 'cash';
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<ServiceBookingCubit, ServiceBookingState>(
@@ -71,20 +73,65 @@ class _PreviewServicePaymentViewBodyState
                     ],
                   ),
                   8.height,
+                  // سعر الخدمة
                   Text(
-                    "${"service_price".tr()} ${state.paymentPreview?.price} ${"sr".tr()}",
+                    "${"service_price".tr()} : ${state.paymentPreview?.price} ${"sr".tr()}",
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: ColorManager.secondaryText,
                     ),
                   ),
                   8.height,
                   Text(
-                    "${"tax".tr()} ${state.paymentPreview?.tax} ${"sr".tr()}",
+                    "${"tax".tr()} : ${state.paymentPreview?.tax} ${"sr".tr()}",
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: ColorManager.secondaryText,
                     ),
                   ),
+                  if (state.paymentPreview?.discount != null &&
+                      state.paymentPreview?.discount != 0) ...[
+                    8.height,
+                    Text(
+                      "${"copun".tr()} : -${state.paymentPreview?.discount} ${"sr".tr()}",
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: ColorManager.secondaryText,
+                      ),
+                    ),
+                  ],
+
                   8.height,
+                  Text(
+                    "${"total".tr()} : ${state.paymentPreview?.total} ${"sr".tr()}",
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      color: ColorManager.primary,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  if (state.paymentPreview?.discount != null &&
+                      state.paymentPreview?.discount != 0) ...[
+                    8.height,
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 10,
+                      ),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(color: ColorManager.primary),
+                      ),
+                      child: Row(
+                        children: [
+                          CustomImage(image: Assets.icons.icGift.path),
+                          8.width,
+                          Text(
+                            "congratulations_for_discount".tr(),
+                            style: Theme.of(context).textTheme.bodyMedium
+                                ?.copyWith(color: ColorManager.primary),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                  16.height,
                   Row(
                     children: [
                       Expanded(
@@ -148,36 +195,38 @@ class _PreviewServicePaymentViewBodyState
                       ),
                     ],
                   ),
-                  if (state.paymentPreview?.discount != null &&
-                      state.paymentPreview?.discount != 0) ...[
-                    8.height,
-                    Text(
-                      "${"copun".tr()} ${state.paymentPreview?.discount} ${"sr".tr()}",
-                      style: Theme.of(context).textTheme.bodyMedium,
-                    ),
-                    8.height,
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 10,
+                  20.height,
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.account_balance_wallet_outlined,
+                        color: ColorManager.secondaryText,
+                        size: 22,
                       ),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: ColorManager.primary),
+                      8.width,
+
+                      Text(
+                        "select_payment_method".tr(),
+                        style: Theme.of(context).textTheme.titleMedium,
                       ),
-                      child: Row(
-                        children: [
-                          CustomImage(image: Assets.icons.icGift.path),
-                          8.width,
-                          Text(
-                            "congratulations_for_discount".tr(),
-                            style: Theme.of(context).textTheme.bodyMedium
-                                ?.copyWith(color: ColorManager.primary),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
+                    ],
+                  ),
+                  12.height,
+                  PaymentMethodOption(
+                    label: "payment_cash",
+                    value: 'cash',
+                    groupValue: _selectedPaymentMethod,
+                    onTap: () =>
+                        setState(() => _selectedPaymentMethod = 'cash'),
+                  ),
+                  12.height,
+                  PaymentMethodOption(
+                    label: "payment_credit_card",
+                    value: 'credit_card',
+                    groupValue: _selectedPaymentMethod,
+                    onTap: () =>
+                        setState(() => _selectedPaymentMethod = 'credit_card'),
+                  ),
                 ],
               ),
             ),

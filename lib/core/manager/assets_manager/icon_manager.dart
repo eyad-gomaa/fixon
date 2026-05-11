@@ -86,4 +86,10 @@ class IconManager {
   static const String mutedSound = 'assets/icons/muted_speaker.svg';
   static const String gift = 'assets/icons/gift.png';
   static const String yellowSteps = 'assets/icons/yellow_steps.png';
+  static const String carrepair = 'assets/icons/car-repair.svg';
+  static const String cartravel = 'assets/icons/car-travel.svg';
+  static const String icoil = 'assets/icons/icOil.svg';
+  static const String icTransmission = 'assets/icons/icTransmission.svg';
+  static const String carModel = 'assets/icons/carModel.svg';
+  static const String chatBot = 'assets/icons/chatBot.svg';
 }

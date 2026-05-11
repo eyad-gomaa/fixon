@@ -11,10 +11,12 @@ import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 class ApiService {
   final Dio _dio;
+  bool _isInitialized = false;
+
   ApiService(this._dio) {
     _initLogger();
-    initHeaders();
   }
+
   // =================== Initialize Dio =================
   Future<void> initHeaders() async {
     final String? token = await getIt<SecureStorageHelper>().getToken();
@@ -27,6 +29,13 @@ class ApiService {
         "Accept": "application/json",
       },
     );
+    _isInitialized = true;
+  }
+
+  Future<void> _ensureInitialized() async {
+    if (!_isInitialized) {
+      await initHeaders();
+    }
   }
 
   void _initLogger() {
@@ -68,6 +77,7 @@ class ApiService {
     Map<String, dynamic>? headers,
     T Function(dynamic json)? transform,
   }) async {
+    await _ensureInitialized();
     try {
       final filteredData = _filterNullValues(data);
       final response = await _dio.request(
@@ -94,6 +104,7 @@ class ApiService {
     required String endPoint,
     required FormData formData,
   }) async {
+    await _ensureInitialized();
     final response = await _dio.post(
       endPoint,
       data: formData,

@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:fixon/core/extensions/navigation_context_extension.dart';
 import 'package:fixon/core/navigation/router_path.dart';
@@ -27,11 +29,31 @@ class SelectServiceDetailsView extends StatelessWidget {
                 child: PrimaryButton(
                   text: "next".tr(),
                   onPressed: () {
+                    log(
+                      context.read<ServiceDetailsCubit>().state.date.toString(),
+                    );
+                    log(
+                      context.read<ServiceDetailsCubit>().state.time.toString(),
+                    );
+                    log(
+                      context.read<ServiceDetailsCubit>().state.lat.toString(),
+                    );
+                    log(
+                      context.read<ServiceDetailsCubit>().state.lng.toString(),
+                    );
                     final serviceBooking = this.serviceBooking.copyWith(
                       data: context.read<ServiceDetailsCubit>().state.date,
                       time: context.read<ServiceDetailsCubit>().state.time,
-                      lat: "3333",
-                      long: "3333",
+                      lat: context
+                          .read<ServiceDetailsCubit>()
+                          .state
+                          .lat
+                          .toString(),
+                      long: context
+                          .read<ServiceDetailsCubit>()
+                          .state
+                          .lng
+                          .toString(),
                     );
                     context.pushNamed(
                       RouterPath.previewServicePaymentView,
@@ -42,7 +64,7 @@ class SelectServiceDetailsView extends StatelessWidget {
               ),
             ),
           );
-        }
+        },
       ),
     );
   }

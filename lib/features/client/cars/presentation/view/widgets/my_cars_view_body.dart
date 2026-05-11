@@ -36,11 +36,10 @@ class MyCarsViewBody extends StatelessWidget {
               InkWell(
                 borderRadius: BorderRadius.circular(12),
                 onTap: () {
-                   context.pushNamed(
+                  context.pushNamed(
                     RouterPath.addNewCarView,
                     arguments: context.read<CarsCubit>(),
                   );
-                  
                 },
                 child: CustomPaint(
                   painter: DottedBorderPainter(

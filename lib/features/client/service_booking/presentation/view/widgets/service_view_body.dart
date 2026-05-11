@@ -66,7 +66,7 @@ class ServiceViewBody extends StatelessWidget {
                         [],
                     onChanged: (item) {
                       context.read<ServiceCubit>().selectVariant(
-                        int.parse(item.value ?? "0"),
+                        int.parse(item.value),
                       );
                     },
                   ),

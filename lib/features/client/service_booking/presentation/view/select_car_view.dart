@@ -6,7 +6,6 @@ import 'package:fixon/core/widgets/buttons/primary_button.dart';
 import 'package:fixon/core/widgets/custom_app_bar.dart';
 import 'package:fixon/features/client/cars/data/repos/cars_repo.dart';
 import 'package:fixon/features/client/cars/presentation/manager/cars_cubit/cars_cubit.dart';
-import 'package:fixon/features/client/cars/presentation/manager/cars_cubit/cars_state.dart';
 import 'package:fixon/features/client/service_booking/data/models/service_booking_model.dart';
 import 'package:fixon/features/client/service_booking/presentation/manager/select_car_cubit/select_car_cubit.dart';
 import 'package:fixon/features/client/service_booking/presentation/manager/select_car_cubit/select_car_state.dart';

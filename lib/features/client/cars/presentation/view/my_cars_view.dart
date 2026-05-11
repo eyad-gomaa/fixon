@@ -1,5 +1,4 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:fixon/core/extensions/navigation_context_extension.dart';
 import 'package:fixon/core/services/service_locator.dart';
 import 'package:fixon/core/widgets/custom_app_bar.dart';
 import 'package:fixon/features/client/cars/data/repos/cars_repo.dart';

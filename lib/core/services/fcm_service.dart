@@ -234,7 +234,6 @@ class LocalNotification {
               final postId = id is int ? id : int.tryParse(id.toString());
               if (postId != null) {
                 // Navigate to post details if route exists
-                
               }
             }
             break;
@@ -244,7 +243,6 @@ class LocalNotification {
               final chatId = id is int ? id : int.tryParse(id.toString());
               if (chatId != null) {
                 // Navigate to chat if route exists
-                
               }
             }
             break;
@@ -326,10 +324,7 @@ class LocalNotification {
         // Subscribe to topic
         await messaging.subscribeToTopic("all");
         // Save enabled state
-        await getIt<SharedPrefsHelper>().setBool(
-          "notificationsEnabled",
-          true,
-        );
+        await getIt<SharedPrefsHelper>().setBool("notificationsEnabled", true);
 
         AppLogger.logInfo('Notifications enabled');
       } else {
@@ -349,10 +344,7 @@ class LocalNotification {
       await messaging.unsubscribeFromTopic("all");
 
       // Save disabled state
-      await getIt<SharedPrefsHelper>().setBool(
-        "notificationsEnabled",
-        false,
-      );
+      await getIt<SharedPrefsHelper>().setBool("notificationsEnabled", false);
 
       AppLogger.logInfo('Notifications disabled');
     } catch (e) {
@@ -362,7 +354,6 @@ class LocalNotification {
 
   /// Check if notifications are enabled
   bool isNotificationsEnabled() {
-    return getIt<SharedPrefsHelper>().getBool("notificationsEnabled") ??
-        true;
+    return getIt<SharedPrefsHelper>().getBool("notificationsEnabled") ?? true;
   }
 }

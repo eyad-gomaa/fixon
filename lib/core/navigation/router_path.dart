@@ -25,6 +25,7 @@ class RouterPath {
   static const String selectCarView = "/select-car";
   static const String selectServiceDetailsView = "/select-service-details";
   static const String previewServicePaymentView = "/preview-service-payment";
+  static const String bookingConfirmedView = "/booking-confirmed";
   static const String historyDetailsView = "/history-details";
   static const String addPhoneView = "/add-phone";
 }

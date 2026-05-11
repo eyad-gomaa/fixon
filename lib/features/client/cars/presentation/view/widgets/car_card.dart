@@ -43,11 +43,39 @@ class CarCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Center(
-                  child: CustomImage(
-                    image: car.image ?? Assets.images.logoPng.path,
-                    height: 40,
-                  ),
+                Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    Center(
+                      child: CustomImage(
+                        image: car.image ?? Assets.images.logoPng.path,
+                        height: 40,
+                      ),
+                    ),
+                    if (car.needsMileageUpdate == true)
+                      Positioned(
+                        top: -6,
+                        left: 0,
+                        child: Container(
+                          width: 24,
+                          height: 24,
+                          decoration: BoxDecoration(
+                            color: ColorManager.primary,
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Center(
+                            child: Text(
+                              '!',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 14,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
                 16.height,
                 Text(

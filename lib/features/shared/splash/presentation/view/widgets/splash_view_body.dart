@@ -50,7 +50,7 @@ class _SplashViewBodyState extends State<SplashViewBody> {
                 predicate: (_) => false,
               )
             : context.pushNamedAndRemoveUntil(
-                RouterPath.signInView,
+                RouterPath.userTypeView,
                 predicate: (_) => false,
               );
       }

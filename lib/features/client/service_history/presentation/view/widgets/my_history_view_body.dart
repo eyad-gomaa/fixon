@@ -5,7 +5,7 @@ import 'package:fixon/core/manager/color_manager/color_manager.dart';
 import 'package:fixon/core/utiles/cubit/cubit_states.dart';
 import 'package:fixon/core/widgets/CustomEmptyListWidget.dart';
 import 'package:fixon/core/widgets/custom_error_widget.dart';
-import 'package:fixon/features/client/cars/presentation/view/widgets/car_details_view_body.dart';
+import 'package:fixon/features/client/cars/presentation/view/widgets/car_service_history_card.dart';
 import 'package:fixon/features/client/service_history/data/models/history_model.dart';
 import 'package:fixon/features/client/service_history/presentation/manager/service_history_cubit/history_cubit.dart';
 import 'package:fixon/features/client/service_history/presentation/manager/service_history_cubit/history_state.dart';
@@ -124,6 +124,7 @@ class _MyHistoryViewBodyState extends State<MyHistoryViewBody>
                       history: state.getHistoryStatus == CubitState.loading
                           ? HistoryModel.dummy()
                           : state.history?[index] ?? HistoryModel.dummy(),
+                      isPastBooking: _tabController.index == 1,
                     ),
                     separatorBuilder: (context, index) => 10.height,
                   ),

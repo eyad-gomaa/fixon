@@ -8,6 +8,7 @@ import 'package:fixon/features/client/cars/presentation/view/technical_condition
 import 'package:fixon/features/client/home/data/models/service_model.dart';
 import 'package:fixon/features/client/home/presentation/view/client_bottom_nav_bar.dart';
 import 'package:fixon/features/client/service_booking/data/models/service_booking_model.dart';
+import 'package:fixon/features/client/service_booking/presentation/view/booking_confirmed_view.dart';
 import 'package:fixon/features/client/service_booking/presentation/view/preview_service_payment.dart';
 import 'package:fixon/features/client/service_booking/presentation/view/select_car_view.dart';
 import 'package:fixon/features/client/service_booking/presentation/view/select_service_details_view.dart';
@@ -167,6 +168,15 @@ class AppRouter {
         return _routeBuilder(
           HistoryDetailsView(id: arguments as int),
           routeName: RouterPath.historyDetailsView,
+        );
+      case RouterPath.bookingConfirmedView:
+        final args = arguments as Map<String, dynamic>;
+        return _routeBuilder(
+          BookingConfirmedView(
+            id: args['id'] as int,
+            isPastBooking: args['isPastBooking'] as bool? ?? false,
+          ),
+          routeName: RouterPath.bookingConfirmedView,
         );
       case RouterPath.addPhoneView:
         return _routeBuilder(

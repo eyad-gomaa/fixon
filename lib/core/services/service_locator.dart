@@ -7,6 +7,7 @@ import 'package:fixon/features/client/cars/data/repos/cars_repo.dart';
 import 'package:fixon/features/client/cars/data/repos/technican_condition_repo.dart';
 import 'package:fixon/features/client/service_history/data/repo/history_repo.dart';
 import 'package:fixon/features/client/home/data/repos/home_repo.dart';
+import 'package:fixon/features/client/service_booking/data/repos/booking_details_repo.dart';
 import 'package:fixon/features/client/service_booking/data/repos/service_repo.dart';
 import 'package:fixon/features/client/service_history/data/repo/service_details_repo.dart';
 import 'package:fixon/features/shared/auth/data/repos/otp_repo.dart';
@@ -62,6 +63,9 @@ Future<void> setupServiceLocator() async {
   });
   getIt.registerLazySingleton<ServiceRepo>(() {
     return ServiceRepo(apiService: getIt<ApiService>());
+  });
+  getIt.registerLazySingleton<BookingDetailsRepo>(() {
+    return BookingDetailsRepo(apiService: getIt<ApiService>());
   });
   getIt.registerLazySingleton<NotificationsRepo>(() {
     return NotificationsRepo(apiService: getIt<ApiService>());

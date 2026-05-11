@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:fixon/core/networking/api_service.dart';
 import 'package:fixon/features/client/service_booking/data/models/payment_preview_model.dart';
+import 'package:fixon/features/client/service_booking/data/models/service_booking_model.dart';
 import 'package:fixon/features/client/service_booking/data/models/service_details_model.dart';
 
 class ServiceRepo {
@@ -40,6 +41,23 @@ class ServiceRepo {
         transform: (json) =>
             PaymentPreviewModel.fromJson(json['body'] as Map<String, dynamic>),
       );
+      return Right(response);
+    } catch (e) {
+      return Left(e.toString());
+    }
+  }
+
+  Future<Either<String, int>> serviecebooking({
+    required ServiceBookingModel serviceBookingModel,
+  }) async {
+    try {
+      final response = await apiService.request(
+        endPoint: '/client/service-bookings',
+        method: RequestMethod.post,
+        data: serviceBookingModel.toJson(),
+        transform: (json) => (json['data']['id'] as num).toInt(),
+      );
+
       return Right(response);
     } catch (e) {
       return Left(e.toString());

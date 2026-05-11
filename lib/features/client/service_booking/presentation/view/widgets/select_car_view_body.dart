@@ -8,7 +8,6 @@ import 'package:fixon/core/utiles/cubit/cubit_states.dart';
 import 'package:fixon/core/widgets/painters/dotted_border_painter.dart';
 import 'package:fixon/features/client/cars/presentation/manager/cars_cubit/cars_cubit.dart';
 import 'package:fixon/features/client/cars/presentation/manager/cars_cubit/cars_state.dart';
-import 'package:fixon/features/client/cars/presentation/view/widgets/car_card.dart';
 import 'package:fixon/features/client/home/data/models/car_model.dart';
 import 'package:fixon/features/client/service_booking/presentation/manager/select_car_cubit/select_car_cubit.dart';
 import 'package:fixon/features/client/service_booking/presentation/manager/select_car_cubit/select_car_state.dart';
@@ -94,7 +93,7 @@ class SelectCarViewBody extends StatelessWidget {
                                   crossAxisCount: 2,
                                   crossAxisSpacing: 16,
                                   mainAxisSpacing: 16,
-                                  childAspectRatio: 1.3,
+                                  childAspectRatio: 1.2,
                                 ),
                             itemCount: state.cars?.length ?? 10,
                             itemBuilder: (context, index) => SelectCarCard(

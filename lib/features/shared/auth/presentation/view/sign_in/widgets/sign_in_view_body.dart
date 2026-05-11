@@ -92,10 +92,10 @@ class SignInForm extends StatefulWidget {
 class _SignInFormState extends State<SignInForm> {
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   final TextEditingController phoneController = TextEditingController(
-    text: kDebugMode ? '01505356140' : '',
+    text: kDebugMode ? '01227223479' : '',
   );
   final TextEditingController passwordController = TextEditingController(
-    text: kDebugMode ? '12345678' : '',
+    text: kDebugMode ? 'H123456h@' : '',
   );
   final TextEditingController countryCodeController = TextEditingController(
     text: kDebugMode ? '+20' : '',
