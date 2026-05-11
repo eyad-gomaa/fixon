@@ -13,6 +13,7 @@ import 'package:fixon/features/client/service_history/data/repo/service_details_
 import 'package:fixon/features/shared/auth/data/repos/otp_repo.dart';
 import 'package:fixon/features/shared/auth/data/repos/sign_in_repo.dart';
 import 'package:fixon/features/shared/auth/data/repos/sign_up_repo.dart';
+import 'package:fixon/features/client/chatbot/data/repos/chatbot_repo.dart';
 import 'package:fixon/features/shared/auth/data/repos/social_auth_repo.dart';
 import 'package:fixon/features/shared/change_password/data/settings_repo.dart';
 import 'package:fixon/features/shared/notifications/data/repos/notifications_repo.dart';
@@ -96,5 +97,8 @@ Future<void> setupServiceLocator() async {
   });
   getIt.registerLazySingleton<SocialAuthRepo>(() {
     return SocialAuthRepo(apiService: getIt<ApiService>());
+  });
+  getIt.registerLazySingleton<ChatbotRepo>(() {
+    return ChatbotRepo(apiService: getIt<ApiService>());
   });
 }

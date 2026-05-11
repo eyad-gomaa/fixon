@@ -246,5 +246,9 @@
     "onboardingTitle3": "Car wash and care services",
     "onboardingDescription3": "From washing and polishing to oil changes and sanitization, all your car services are available quickly and professionally.",
     "skip": "Skip",
-    "confirm_password": "Confirm password"
+    "confirm_password": "Confirm password",
+    "chatbot_title": "AI Assistant",
+    "chatbot_welcome": "Hello! 👋 I'm your AI assistant, how can I help you today?",
+    "chatbot_hint": "Write something...",
+    "chatbot_typing": "Typing..."
 }

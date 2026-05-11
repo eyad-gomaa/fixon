@@ -28,4 +28,5 @@ class RouterPath {
   static const String bookingConfirmedView = "/booking-confirmed";
   static const String historyDetailsView = "/history-details";
   static const String addPhoneView = "/add-phone";
+  static const String chatbotView = "/chatbot";
 }

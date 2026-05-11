@@ -131,6 +131,7 @@ class _MyHistoryViewBodyState extends State<MyHistoryViewBody>
                 ),
               ),
             ),
+            SizedBox(height: 100),
           ],
         ).paddingHorizontal(16);
       },

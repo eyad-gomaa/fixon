@@ -1,5 +1,6 @@
 import 'package:fixon/core/navigation/router_path.dart';
 import 'package:fixon/core/widgets/base_image_picker.dart';
+import 'package:fixon/features/client/chatbot/presentation/view/chatbot_view.dart';
 import 'package:fixon/features/client/cars/presentation/manager/cars_cubit/cars_cubit.dart';
 import 'package:fixon/features/client/cars/presentation/view/add_new_car.dart';
 import 'package:fixon/features/client/cars/presentation/view/car_details_view.dart';
@@ -182,6 +183,11 @@ class AppRouter {
         return _routeBuilder(
           AddPhoneView(socialLoginCubit: arguments as SocialLoginCubit),
           routeName: RouterPath.addPhoneView,
+        );
+      case RouterPath.chatbotView:
+        return _routeBuilder(
+          const ChatbotView(),
+          routeName: RouterPath.chatbotView,
         );
       default:
         return null;

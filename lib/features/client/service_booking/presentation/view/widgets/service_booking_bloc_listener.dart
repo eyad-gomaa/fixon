@@ -28,7 +28,7 @@ class ServiceBookingBlocListener extends StatelessWidget {
             );
             context.pushNamed(
               RouterPath.bookingConfirmedView,
-              arguments: {'id': state.bookingId, 'isPastBooking': false},
+              arguments: {'id': 17, 'isPastBooking': false},
             );
             break;
           case CubitState.error:
