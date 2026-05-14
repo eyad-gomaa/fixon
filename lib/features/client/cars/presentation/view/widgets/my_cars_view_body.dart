@@ -7,6 +7,7 @@ import 'package:fixon/core/navigation/router_path.dart';
 import 'package:fixon/core/utiles/cubit/cubit_states.dart';
 import 'package:fixon/core/widgets/CustomEmptyListWidget.dart';
 import 'package:fixon/core/widgets/custom_error_widget.dart';
+import 'package:fixon/core/widgets/dialogs/custom_dialog.dart';
 import 'package:fixon/core/widgets/painters/dotted_border_painter.dart';
 import 'package:fixon/features/client/cars/presentation/manager/cars_cubit/cars_cubit.dart';
 import 'package:fixon/features/client/cars/presentation/manager/cars_cubit/cars_state.dart';
@@ -29,17 +30,26 @@ class MyCarsViewBody extends StatelessWidget {
           context.read<CarsCubit>().getMyCars();
         },
         child: SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               5.height,
               InkWell(
                 borderRadius: BorderRadius.circular(12),
-                onTap: () {
-                  context.pushNamed(
+                onTap: () async {
+                  final result = await context.pushNamed(
                     RouterPath.addNewCarView,
                     arguments: context.read<CarsCubit>(),
                   );
+                  if (result == true && context.mounted) {
+                    context.read<CarsCubit>().getMyCars();
+                    CustomDialog.showSuccessDialog(
+                      context: context,
+                      title: "car_added_successfully".tr(),
+                      message: "car_added_successfully_description".tr(),
+                    );
+                  }
                 },
                 child: CustomPaint(
                   painter: DottedBorderPainter(

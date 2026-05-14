@@ -12,13 +12,16 @@ class TechnicanConditionCategoryModel {
   });
 
   factory TechnicanConditionCategoryModel.fromJson(Map<String, dynamic> json) {
+    final itemsJson = json['items'];
     return TechnicanConditionCategoryModel(
       id: json['id'],
       name: json['name'],
       icon: json['icon'],
-      items: (json['items'] as List)
-          .map((e) => TechnicanConditionItemModel.fromJson(e))
-          .toList(),
+      items: itemsJson is List
+          ? itemsJson
+                .map((e) => TechnicanConditionItemModel.fromJson(e))
+                .toList()
+          : [],
     );
   }
 
@@ -44,10 +47,13 @@ class TechnicanConditionItemModel {
   });
 
   factory TechnicanConditionItemModel.fromJson(Map<String, dynamic> json) {
+    final selectedOptionJson = json['selected_option'];
     return TechnicanConditionItemModel(
       id: json['id'],
       name: json['name'],
-      selectedOption: SelectedOptionModel.fromJson(json['selected_option']),
+      selectedOption: selectedOptionJson is Map<String, dynamic>
+          ? SelectedOptionModel.fromJson(selectedOptionJson)
+          : null,
     );
   }
 

@@ -120,6 +120,7 @@ class CarDetailsViewBody extends StatelessWidget {
                               .map(
                                 (history) => CarServiseHistoryCard(
                                   history: history,
+                                  isPastBooking: true,
                                 ).paddingOnly(bottom: 16),
                               )
                               .toList() ??

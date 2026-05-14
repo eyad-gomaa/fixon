@@ -45,17 +45,21 @@ class TechnicalConditionViewBody extends StatelessWidget {
               physics: const AlwaysScrollableScrollPhysics(),
               child: Column(
                 spacing: 10,
-                children: List.generate(
-                  state.getTechnicanConditionStatus == CubitState.loading
-                      ? 10
-                      : state.technicanCondition.length,
-                  (index) => _buildSection(
-                    context,
+                children: [
+                  ...List.generate(
                     state.getTechnicanConditionStatus == CubitState.loading
-                        ? null
-                        : state.technicanCondition[index],
+                        ? 10
+                        : state.technicanCondition.length,
+                    (index) => _buildSection(
+                      context,
+                      state.getTechnicanConditionStatus == CubitState.loading
+                          ? null
+                          : state.technicanCondition[index],
+                    ),
                   ),
-                ),
+                  if ((state.notes ?? '').trim().isNotEmpty)
+                    _buildNotesSection(context, state.notes ?? ''),
+                ],
               ),
             ),
           ),
@@ -134,6 +138,41 @@ class TechnicalConditionViewBody extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+
+  Container _buildNotesSection(BuildContext context, String notes) {
+    return Container(
+      margin: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      padding: EdgeInsets.all(20),
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: ColorManager.white,
+        borderRadius: BorderRadius.circular(8),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.08),
+            blurRadius: 20,
+            offset: Offset(0, 0),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "extra_notes".tr(),
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          12.height,
+          Text(
+            notes,
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w400),
+          ),
+        ],
+      ),
     );
   }
 }

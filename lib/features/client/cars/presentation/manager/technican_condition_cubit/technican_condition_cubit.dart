@@ -20,7 +20,8 @@ class TechnicanConditionCubit extends Cubit<TechnicanConditionState> {
       (r) => emit(
         state.copyWith(
           getTechnicanConditionStatus: CubitState.success,
-          technicanCondition: r,
+          technicanCondition: r.reports,
+          notes: r.notes,
         ),
       ),
     );

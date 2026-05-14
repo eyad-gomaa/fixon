@@ -53,11 +53,11 @@ class ClientHomeViewBody extends StatelessWidget {
                       ],
                       AvailableServicesSection(),
                       16.height,
-                      if (state.getMyCarsStatus == CubitState.success &&
-                          (state.cars?.isNotEmpty ?? false)) ...[
-                        Skeletonizer(
-                          enabled: state.getMyCarsStatus == CubitState.loading,
-                          child: MyCarsSection(cars: state.cars ?? []),
+                      if (state.getMyCarsStatus != CubitState.error) ...[
+                        MyCarsSection(
+                          cars: state.cars ?? [],
+                          isLoading:
+                              state.getMyCarsStatus == CubitState.loading,
                         ),
                       ],
                     ],

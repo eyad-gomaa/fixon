@@ -240,7 +240,7 @@ class _SignUpFormState extends State<SignUpForm> {
                   if (!agreeToTermsOfServiceAndPrivacyPolicy) {
                     ToastHelper.showToast(
                       contentType: ContentType.warning,
-                      "you_must_agree_to_the_terms_and_conditions".tr(),
+                      "agree_to_terms_and_conditions".tr(),
                     );
                     return;
                   }

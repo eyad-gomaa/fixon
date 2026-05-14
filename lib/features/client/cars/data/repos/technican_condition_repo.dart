@@ -7,20 +7,43 @@ class TechnicanConditionRepo {
   final ApiService apiService;
   TechnicanConditionRepo({required this.apiService});
 
-  Future<Either<String, List<TechnicanConditionCategoryModel>>> getTechnicanCondition(
+  Future<Either<String, TechnicanConditionResponse>> getTechnicanCondition(
     int id,
   ) async {
     try {
       final response = await apiService.request(
         endPoint: '/client/car-condition/$id',
         method: RequestMethod.get,
-        transform: (json) => (json['data'] as List)
-            .map((e) => TechnicanConditionCategoryModel.fromJson(e as Map<String, dynamic>))
-            .toList(),
+        transform: (json) => TechnicanConditionResponse.fromJson(
+          json['data'] as Map<String, dynamic>,
+        ),
       );
       return Right(response);
     } catch (e) {
       return Left(e.toString());
     }
+  }
+}
+
+class TechnicanConditionResponse {
+  final String? notes;
+  final List<TechnicanConditionCategoryModel> reports;
+
+  TechnicanConditionResponse({required this.notes, required this.reports});
+
+  factory TechnicanConditionResponse.fromJson(Map<String, dynamic> json) {
+    final reportsJson = json['reports'];
+    return TechnicanConditionResponse(
+      notes: json['notes'] as String?,
+      reports: reportsJson is List
+          ? reportsJson
+                .map(
+                  (e) => TechnicanConditionCategoryModel.fromJson(
+                    e as Map<String, dynamic>,
+                  ),
+                )
+                .toList()
+          : [],
+    );
   }
 }

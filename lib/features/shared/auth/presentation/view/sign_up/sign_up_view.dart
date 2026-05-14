@@ -16,7 +16,7 @@ class SignUpView extends StatelessWidget {
       child: ScaffoldBg(
         body: SafeArea(
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 20),
+            padding: EdgeInsets.symmetric(horizontal: 20, vertical: 12),
             child: SignUpViewBody(),
           ),
         ),

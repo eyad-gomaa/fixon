@@ -15,7 +15,7 @@ class SettingsView extends StatelessWidget {
     return BlocProvider(
       create: (context) => ProfileCubit(settingsRepo: getIt<SettingsRepo>()),
       child: Scaffold(
-        appBar: CustomAppBar(title: "settings".tr()),
+        appBar: CustomAppBar(title: "settings".tr(), showBackButton: false),
         body: SettingsViewBody(),
       ),
     );

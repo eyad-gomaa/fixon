@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:fixon/core/extensions/gap_extension.dart';
 import 'package:fixon/gen/assets.gen.dart';
@@ -99,7 +101,13 @@ class _SocialLoginContent extends StatelessWidget {
               ],
             ),
             24.height,
-            Row(children: [GoogleSignUp(), 12.width, AppleSignUp()]),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                GoogleSignUp(),
+                if (Platform.isIOS) ...[12.width, AppleSignUp()],
+              ],
+            ),
           ],
         );
       },
@@ -111,7 +119,8 @@ class GoogleSignUp extends StatelessWidget {
   const GoogleSignUp({super.key});
   @override
   Widget build(BuildContext context) {
-    return Expanded(
+    return SizedBox(
+      width: 56,
       child: GestureDetector(
         onTap: () {
           context.read<SocialLoginCubit>().signInWithGoogle();
@@ -139,7 +148,8 @@ class AppleSignUp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
+    return SizedBox(
+      width: 56,
       child: GestureDetector(
         onTap: () {
           context.read<SocialLoginCubit>().signInWithApple();
