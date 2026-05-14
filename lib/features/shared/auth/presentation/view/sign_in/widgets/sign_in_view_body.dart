@@ -26,11 +26,29 @@ class SignInViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
+    final selectedUserType = getIt<SharedPrefsHelper>().getString(
+      Keys.userType,
+    );
+    final isTechnicianFlow = selectedUserType == UserType.technician.name;
+
+    return Align(
+      alignment: Alignment.topCenter,
       child: SingleChildScrollView(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            Align(
+              alignment: AlignmentDirectional.topEnd,
+              child: IconButton(
+                onPressed: () {
+                  context.pushNamedAndRemoveUntil(
+                    RouterPath.userTypeView,
+                    predicate: (_) => false,
+                  );
+                },
+                icon: Icon(Icons.arrow_forward_ios_outlined),
+              ),
+            ),
             CustomImage(
               image: Assets.images.logoPng.path,
               height: context.height * 0.1,
@@ -43,38 +61,41 @@ class SignInViewBody extends StatelessWidget {
             ),
             44.height,
             SignInForm(),
-            32.height,
-            SocialLogin(),
-            40.height,
-            Text.rich(
-              TextSpan(
-                children: [
-                  TextSpan(
-                    text: "don't_have_an_account".tr(),
-                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                      color: ColorManager.subText,
+            if (!isTechnicianFlow) ...[
+              32.height,
+              SocialLogin(),
+              40.height,
+              Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(
+                      text: "don't_have_an_account".tr(),
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                        color: ColorManager.subText,
+                      ),
                     ),
-                  ),
-                  WidgetSpan(child: 4.width),
-                  WidgetSpan(
-                    alignment: PlaceholderAlignment.middle,
-                    child: GestureDetector(
-                      onTap: () {
-                        context.pushNamed(RouterPath.signUpView);
-                      },
-                      child: Text(
-                        "sign_up".tr(),
-                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                          color: ColorManager.primary,
-                          decoration: TextDecoration.underline,
-                          decorationColor: ColorManager.primary,
+                    WidgetSpan(child: 4.width),
+                    WidgetSpan(
+                      alignment: PlaceholderAlignment.middle,
+                      child: GestureDetector(
+                        onTap: () {
+                          context.pushNamed(RouterPath.signUpView);
+                        },
+                        child: Text(
+                          "sign_up".tr(),
+                          style: Theme.of(context).textTheme.titleSmall
+                              ?.copyWith(
+                                color: ColorManager.primary,
+                                decoration: TextDecoration.underline,
+                                decorationColor: ColorManager.primary,
+                              ),
                         ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
+            ],
           ],
         ),
       ),

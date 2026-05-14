@@ -116,7 +116,7 @@ class SettingsViewBody extends StatelessWidget {
                     getIt<SecureStorageHelper>().remove(Keys.token);
                     getIt<SharedPrefsHelper>().remove(Keys.userType);
                     context.pushNamedAndRemoveUntil(
-                      RouterPath.signInView,
+                      RouterPath.userTypeView,
                       predicate: (_) => false,
                     );
                   },

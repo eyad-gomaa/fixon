@@ -25,7 +25,7 @@ class _OnboardingViewBodyState extends State<OnboardingViewBody> {
   void start() {
     getIt<SharedPrefsHelper>().setBool(Keys.showOnboarding, false);
     context.pushNamedAndRemoveUntil(
-      RouterPath.signInView,
+      RouterPath.userTypeView,
       predicate: (_) => false,
     );
   }

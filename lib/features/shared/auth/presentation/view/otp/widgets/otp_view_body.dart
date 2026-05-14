@@ -93,7 +93,7 @@ class _VerifyOtpFormState extends State<VerifyOtpForm> {
       onSuccess: (state) {
         if (widget.arguments.type == OtpViewType.createAccount) {
           context.pushNamedAndRemoveUntil(
-            RouterPath.clientBottomNavBar,
+            RouterPath.signInView,
             predicate: (route) => false,
           );
         } else if (widget.arguments.type == OtpViewType.verifyPhone) {

@@ -1,11 +1,14 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fixon/core/constants/keys.dart' as app_keys;
 import 'package:fixon/core/extensions/context_extension.dart';
 import 'package:fixon/core/extensions/gap_extension.dart';
 import 'package:fixon/core/extensions/navigation_context_extension.dart';
 import 'package:fixon/core/extensions/padding_widget_extension.dart';
+import 'package:fixon/core/local_storage_manager/shared_prefrences_helper.dart';
 import 'package:fixon/core/manager/color_manager/color_manager.dart';
 import 'package:fixon/core/manager/theme_manager/light_theme.dart';
 import 'package:fixon/core/navigation/router_path.dart';
+import 'package:fixon/core/services/service_locator.dart';
 import 'package:fixon/core/widgets/buttons/primary_button.dart';
 import 'package:fixon/core/widgets/image/custom_image.dart';
 import 'package:fixon/gen/assets.gen.dart';
@@ -77,6 +80,13 @@ class _UserTypeViewBodyState extends State<UserTypeViewBody> {
             ),
             PrimaryButton(
               onPressed: () {
+                final storedUserType = userType == UserType.technician
+                    ? app_keys.UserType.technician.name
+                    : app_keys.UserType.client.name;
+                getIt<SharedPrefsHelper>().setString(
+                  app_keys.Keys.userType,
+                  storedUserType,
+                );
                 context.pushNamed(RouterPath.signInView);
               },
               text: "next".tr(),
