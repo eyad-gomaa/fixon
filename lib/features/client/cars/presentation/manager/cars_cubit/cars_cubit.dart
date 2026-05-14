@@ -3,7 +3,6 @@ import 'package:fixon/core/utiles/cubit/cubit_states.dart';
 import 'package:fixon/features/client/cars/data/models/add_car_model.dart';
 import 'package:fixon/features/client/cars/data/repos/cars_repo.dart';
 import 'package:fixon/features/client/cars/presentation/manager/cars_cubit/cars_state.dart';
-import 'package:meta/meta.dart';
 
 class CarsCubit extends Cubit<CarsState> {
   CarsCubit({required this.carsRepo}) : super(CarsState());
@@ -16,6 +15,7 @@ class CarsCubit extends Cubit<CarsState> {
       (r) => emit(state.copyWith(getMyCarsState: CubitState.success, cars: r)),
     );
   }
+
   Future<void> addCar(AddCarModel addCarModel) async {
     emit(state.copyWith(addCarState: CubitState.loading));
     final car = await carsRepo.addCar(addCarModel);
@@ -24,4 +24,4 @@ class CarsCubit extends Cubit<CarsState> {
       (r) => emit(state.copyWith(addCarState: CubitState.success)),
     );
   }
-  }
+}

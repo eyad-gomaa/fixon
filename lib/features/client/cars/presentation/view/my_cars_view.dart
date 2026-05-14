@@ -16,7 +16,7 @@ class MyCarsView extends StatelessWidget {
       create: (context) => CarsCubit(carsRepo: getIt<CarsRepo>())..getMyCars(),
       child: Scaffold(
         body: MyCarsViewBody(),
-        appBar: CustomAppBar(title: "my_cars".tr()),
+        appBar: CustomAppBar(title: "my_cars".tr(), showBackButton: false),
       ),
     );
   }

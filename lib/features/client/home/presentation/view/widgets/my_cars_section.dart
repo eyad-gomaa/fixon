@@ -21,7 +21,7 @@ class MyCarsSection extends StatelessWidget {
             Text("my_cars".tr(), style: Theme.of(context).textTheme.titleLarge),
             GestureDetector(
               onTap: () {
-                context.read<HomeCubit>().pageController.jumpToPage(1);
+                context.read<HomeCubit>().changeBottomNavIndex(1);
               },
               child: Text(
                 "show_more".tr(),
@@ -34,9 +34,14 @@ class MyCarsSection extends StatelessWidget {
           ],
         ),
         16.height,
-        Row(
-          spacing: 16,
-          children: cars.map((e) => Expanded(child: CarCard(car: e))).toList(),
+        IntrinsicHeight(
+          child: Row(
+            spacing: 16,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: cars
+                .map((e) => Expanded(child: CarCard(car: e)))
+                .toList(),
+          ),
         ),
       ],
     );

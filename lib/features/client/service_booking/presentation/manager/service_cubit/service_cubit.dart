@@ -2,7 +2,6 @@ import 'package:bloc/bloc.dart';
 import 'package:fixon/core/utiles/cubit/cubit_states.dart';
 import 'package:fixon/features/client/service_booking/data/repos/service_repo.dart';
 import 'package:fixon/features/client/service_booking/presentation/manager/service_cubit/service_state.dart';
-import 'package:meta/meta.dart';
 
 class ServiceCubit extends Cubit<ServiceState> {
   ServiceCubit({required this.serviceRepo}) : super(ServiceState());

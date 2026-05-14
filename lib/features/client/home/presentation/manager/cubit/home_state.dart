@@ -21,6 +21,8 @@ class HomeState {
   // need update kilometer counter
   CubitState? needUpdateKilometerCounterStatus;
   bool? needUpdateKilometerCounter;
+  // bottom nav index
+  int? currentBottomNavIndex;
 
   HomeState({
     this.getBannersStatus = CubitState.initial,
@@ -33,7 +35,8 @@ class HomeState {
     this.userData,
     this.message,
     this.needUpdateKilometerCounterStatus = CubitState.initial,
-    this.needUpdateKilometerCounter,  
+    this.needUpdateKilometerCounter,
+    this.currentBottomNavIndex = 0,
   });
   HomeState copyWith({
     // get banners
@@ -52,6 +55,8 @@ class HomeState {
     // need update kilometer counter
     CubitState? needUpdateKilometerCounterStatus,
     bool? needUpdateKilometerCounter,
+    // bottom nav index
+    int? currentBottomNavIndex,
   }) {
     return HomeState(
       // get banners
@@ -68,8 +73,14 @@ class HomeState {
       userData: userData ?? this.userData,
       message: message ?? this.message,
       // need update kilometer counter
-      needUpdateKilometerCounterStatus: needUpdateKilometerCounterStatus ?? this.needUpdateKilometerCounterStatus,
-      needUpdateKilometerCounter: needUpdateKilometerCounter ?? this.needUpdateKilometerCounter,
+      needUpdateKilometerCounterStatus:
+          needUpdateKilometerCounterStatus ??
+          this.needUpdateKilometerCounterStatus,
+      needUpdateKilometerCounter:
+          needUpdateKilometerCounter ?? this.needUpdateKilometerCounter,
+      // bottom nav index
+      currentBottomNavIndex:
+          currentBottomNavIndex ?? this.currentBottomNavIndex,
     );
   }
 }

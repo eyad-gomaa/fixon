@@ -1,7 +1,6 @@
 import 'package:fixon/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:fixon/core/manager/assets_manager/image_manager.dart';
 import 'package:fixon/core/widgets/image/custom_image.dart';
 
 class CustomDialog {

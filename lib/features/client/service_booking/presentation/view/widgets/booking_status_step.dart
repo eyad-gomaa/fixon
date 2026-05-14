@@ -97,13 +97,28 @@ class BookingStatusStep extends StatelessWidget {
                     ),
                   if (showTechnicianIcon) ...[
                     8.height,
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: CustomImage(
-                        image: IconManager.carrepair,
-                        height: 32,
-                        width: 32,
-                      ),
+                    Row(
+                      children: [
+                        CustomImage(
+                          image: IconManager.carrepair,
+                          height: 36,
+                          width: 36,
+                        ),
+                        Expanded(
+                          child: CustomPaint(
+                            painter: _DashedLinePainter(
+                              color: ColorManager.primary,
+                            ),
+                            child: const SizedBox(height: 2),
+                          ),
+                        ),
+                        CustomImage(
+                          image: IconManager.mapPin,
+                          height: 32,
+                          width: 32,
+                          color: ColorManager.primary,
+                        ),
+                      ],
                     ),
                   ],
                 ],
@@ -114,4 +129,32 @@ class BookingStatusStep extends StatelessWidget {
       ),
     );
   }
+}
+
+class _DashedLinePainter extends CustomPainter {
+  final Color color;
+
+  _DashedLinePainter({required this.color});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = 2
+      ..style = PaintingStyle.stroke;
+
+    const dashWidth = 6.0;
+    const dashSpace = 4.0;
+    double startX = 8;
+    final y = size.height / 2;
+
+    while (startX < size.width - 8) {
+      canvas.drawLine(Offset(startX, y), Offset(startX + dashWidth, y), paint);
+      startX += dashWidth + dashSpace;
+    }
+  }
+
+  @override
+  bool shouldRepaint(_DashedLinePainter oldDelegate) =>
+      oldDelegate.color != color;
 }

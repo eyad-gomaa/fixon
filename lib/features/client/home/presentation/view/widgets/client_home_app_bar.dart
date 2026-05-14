@@ -66,20 +66,7 @@ class ClientHomeAppbar extends StatelessWidget {
                       ),
                     ],
                   ),
-                  // IconButton(
-                  //   color: ColorManager.primary,
-                  //   padding: EdgeInsets.all(8),
-                  //   style: IconButton.styleFrom(
-                  //     backgroundColor: ColorManager.primary.withValues(
-                  //       alpha: 0.1,
-                  //     ),
-                  //     shape: RoundedRectangleBorder(
-                  //       borderRadius: BorderRadius.circular(10),
-                  //     ),
-                  //   ),
-                  //   onPressed: () {},
-                  //   icon: Icon(TablerIcons.message_chatbot),
-                  // ),
+
                   IconButton(
                     color: ColorManager.primary,
                     padding: const EdgeInsets.all(8),

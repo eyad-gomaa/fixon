@@ -12,7 +12,6 @@ import 'package:fixon/core/extensions/gap_extension.dart';
 import 'package:fixon/features/shared/auth/data/models/otp_view_arguments.dart';
 import 'package:fixon/features/shared/auth/presentation/manager/social_login.dart/social_login_cubit.dart';
 import 'package:fixon/features/shared/auth/presentation/manager/social_login.dart/social_login_state.dart';
-import 'package:fixon/features/shared/auth/presentation/view/otp/widgets/otp_view_body.dart';
 import 'dart:developer' as developer;
 
 class AddPhoneViewBody extends StatefulWidget {

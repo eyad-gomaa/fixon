@@ -1,4 +1,3 @@
-import 'package:dio/dio.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:fixon/core/extensions/gap_extension.dart';
 import 'package:fixon/core/extensions/padding_widget_extension.dart';

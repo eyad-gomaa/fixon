@@ -1,14 +1,7 @@
-import 'package:easy_localization/easy_localization.dart';
-import 'package:fixon/core/extensions/padding_widget_extension.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:fixon/core/extensions/context_extension.dart';
 import 'package:fixon/core/extensions/gap_extension.dart';
-import 'package:fixon/core/manager/assets_manager/image_manager.dart';
 import 'package:fixon/core/manager/color_manager/color_manager.dart';
-import 'package:fixon/core/widgets/base_image_picker.dart';
-import 'package:fixon/core/widgets/buttons/primary_button.dart';
-import 'package:fixon/core/widgets/image/custom_image.dart';
 
 class CustomDropDown extends StatefulWidget {
   const CustomDropDown({

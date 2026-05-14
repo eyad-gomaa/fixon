@@ -1,22 +1,16 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:fixon/core/extensions/gap_extension.dart';
 import 'package:fixon/core/manager/color_manager/color_manager.dart';
-import 'package:fixon/core/manager/style_manager/text_style_manager.dart';
 import 'package:fixon/core/services/service_locator.dart';
 import 'package:fixon/core/widgets/image/custom_image.dart';
-import 'package:fixon/features/client/cars/presentation/view/my_cars_view.dart';
-import 'package:fixon/features/client/service_history/presentation/view/my_history_view.dart';
 import 'package:fixon/features/client/home/data/repos/home_repo.dart';
 import 'package:fixon/features/client/home/presentation/manager/cubit/home_cubit.dart';
-import 'package:fixon/features/client/home/presentation/view/client_home.dart';
-import 'package:fixon/features/client/home/presentation/view/widgets/client_home_view_body.dart';
 import 'package:fixon/features/shared/settings/presentation/view/views/settings_view.dart';
 import 'package:fixon/features/technican/history/presentation/view/technican_history_view.dart';
 import 'package:fixon/features/technican/home/presentation/view/technican_home_view.dart';
 import 'package:fixon/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
 class TechnicanBottomNavBar extends StatefulWidget {
   const TechnicanBottomNavBar({super.key});

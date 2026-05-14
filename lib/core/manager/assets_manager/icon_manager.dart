@@ -92,4 +92,8 @@ class IconManager {
   static const String icTransmission = 'assets/icons/icTransmission.svg';
   static const String carModel = 'assets/icons/carModel.svg';
   static const String chatBot = 'assets/icons/chatBot.svg';
+  static const String notification = 'assets/icons/notification.svg';
+  static const String clock = 'assets/icons/clock.svg';
+  static const String toolsfolder = 'assets/icons/tools-folder.svg';
+  static const String mapPin = 'assets/icons/ic_map_pin.svg';
 }

@@ -15,7 +15,7 @@ class MyHistoryView extends StatelessWidget {
     return BlocProvider(
       create: (context) => HistoryCubit(historyRepo: getIt<HistoryRepo>()),
       child: Scaffold(
-        appBar: CustomAppBar(title: "my_history".tr()),
+        appBar: CustomAppBar(title: "my_history".tr(), showBackButton: false),
 
         body: MyHistoryViewBody(),
       ),

@@ -2,7 +2,6 @@ import 'package:bloc/bloc.dart';
 import 'package:fixon/core/utiles/cubit/cubit_states.dart';
 import 'package:fixon/features/technican/history/data/tech_history_repo.dart';
 import 'package:fixon/features/technican/history/presentation/manager/cubit/teck_history_state.dart';
-import 'package:meta/meta.dart';
 
 class TeckHistoryCubit extends Cubit<TeckHistoryState> {
   TeckHistoryCubit({required this.techHistoryRepo}) : super(TeckHistoryState());

@@ -1,6 +1,5 @@
 import 'package:dartz/dartz.dart';
 import 'package:fixon/core/networking/api_service.dart';
-import 'package:fixon/features/client/service_booking/data/models/service_details_model.dart';
 import 'package:fixon/features/client/service_history/data/models/service_details_model.dart';
 
 class ServiceDetailsRepo {

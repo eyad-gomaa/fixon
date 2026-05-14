@@ -17,22 +17,54 @@ class AddServiceConditionCubit extends Cubit<AddServiceConditionState> {
           errorMessage: error,
         ),
       ),
-      (structure) => emit(
-        state.copyWith(
-          getStructureStatus: CubitState.success,
-          structure: structure,
-        ),
-      ),
+      (structure) {
+        final totalPages = (structure.length) + 1; // categories + last page
+        emit(
+          state.copyWith(
+            getStructureStatus: CubitState.success,
+            structure: structure,
+            totalPages: totalPages,
+          ),
+        );
+      },
     );
   }
 
-  Future<void> submitCarCondition({
-    required int serviceBookingId,
-    required int mileage,
-    required String notes,
-    required List<int> optionIds,
-  }) async {
+  void selectOption(int itemId, int optionId) {
+    final newMap = Map<int, int>.from(state.selectedOptionsByItemId);
+    newMap[itemId] = optionId;
+    emit(state.copyWith(selectedOptionsByItemId: newMap));
+  }
+
+  void updateMileage(String value) {
+    emit(state.copyWith(mileage: value));
+  }
+
+  void updateNotes(String value) {
+    emit(state.copyWith(notes: value));
+  }
+
+  void nextPage() {
+    if (state.currentPage < state.totalPages - 1 && state.canGoNext) {
+      emit(state.copyWith(currentPage: state.currentPage + 1));
+    }
+  }
+
+  void previousPage() {
+    if (state.currentPage > 0) {
+      emit(state.copyWith(currentPage: state.currentPage - 1));
+    }
+  }
+
+  Future<void> submitCarCondition({required int serviceBookingId}) async {
+    if (!state.canGoNext) return;
+
     emit(state.copyWith(submitStatus: CubitState.loading));
+
+    final mileage = int.tryParse(state.mileage.trim()) ?? 0;
+    final notes = state.notes.trim();
+    final optionIds = state.selectedOptionsByItemId.values.toList();
+
     final result = await _repo.submitCarCondition(
       serviceBookingId: serviceBookingId,
       mileage: mileage,

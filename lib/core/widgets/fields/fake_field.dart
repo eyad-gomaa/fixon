@@ -1,15 +1,6 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:fixon/core/extensions/gap_extension.dart';
-import 'package:fixon/core/extensions/padding_widget_extension.dart';
 import 'package:fixon/core/manager/color_manager/color_manager.dart';
-import 'package:fixon/core/widgets/base_image_picker.dart';
-import 'package:fixon/core/widgets/buttons/primary_button.dart';
-import 'package:fixon/core/widgets/fields/custom_text_field.dart';
-import 'package:fixon/core/widgets/fields/custom_drop_down.dart';
-import 'package:fixon/core/widgets/image/custom_image.dart';
-import 'package:fixon/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
-import 'package:image_picker/image_picker.dart';
 
 class FakeField extends StatelessWidget {
   const FakeField({

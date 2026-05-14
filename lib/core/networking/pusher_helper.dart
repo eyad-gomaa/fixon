@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-import 'package:easy_localization/easy_localization.dart';
 import 'package:fixon/core/networking/api_service.dart';
 import 'package:pusher_channels_flutter/pusher_channels_flutter.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -140,5 +139,6 @@ class PusherHelper {
     } catch (e) {
       print("error getting current user $e");
     }
+    return null;
   }
 }

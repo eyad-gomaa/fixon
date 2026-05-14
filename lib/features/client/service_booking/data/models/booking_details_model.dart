@@ -2,6 +2,7 @@ class BookingDetailsModel {
   final int id;
   final String serviceName;
   final String serviceDate;
+  final String serviceTime;
   final String serviceIcon;
   final String? image;
   final String? serviceVariantName;
@@ -14,6 +15,7 @@ class BookingDetailsModel {
     required this.id,
     required this.serviceName,
     required this.serviceDate,
+    required this.serviceTime,
     required this.serviceIcon,
     this.image,
     this.serviceVariantName,
@@ -28,6 +30,7 @@ class BookingDetailsModel {
       id: json['id'] as int,
       serviceName: json['service_name'] as String,
       serviceDate: json['service_date'] as String,
+      serviceTime: json['service_time'] as String,
       serviceIcon: json['service_icon'] as String,
       image: json['image'] as String?,
       serviceVariantName: json['service_variant_name'] as String?,
@@ -45,6 +48,7 @@ class BookingDetailsModel {
       id: 1,
       serviceName: '',
       serviceDate: '',
+      serviceTime: '',
       serviceIcon: '',
       image: null,
       serviceVariantName: null,
@@ -61,12 +65,14 @@ class BookingTimeline {
   final BookingStep assignStep;
   final BookingStep onTheWayStep;
   final BookingStep arrivalStep;
+  final BookingStep completedStep;
 
   BookingTimeline({
     required this.requestStep,
     required this.assignStep,
     required this.onTheWayStep,
     required this.arrivalStep,
+    required this.completedStep,
   });
 
   factory BookingTimeline.fromJson(Map<String, dynamic> json) {
@@ -83,6 +89,9 @@ class BookingTimeline {
       arrivalStep: BookingStep.fromJson(
         json['arrival_step'] as Map<String, dynamic>,
       ),
+      completedStep: BookingStep.fromJson(
+        json['completed_step'] as Map<String, dynamic>,
+      ),
     );
   }
 
@@ -92,6 +101,7 @@ class BookingTimeline {
       assignStep: BookingStep.dummy(),
       onTheWayStep: BookingStep.dummy(),
       arrivalStep: BookingStep.dummy(),
+      completedStep: BookingStep.dummy(),
     );
   }
 }

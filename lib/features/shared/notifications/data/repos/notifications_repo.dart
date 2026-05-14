@@ -1,4 +1,3 @@
-import 'package:dartz/dartz.dart';
 import 'package:fixon/core/models/pagination_response.dart';
 import 'package:fixon/core/networking/api_service.dart';
 import 'package:fixon/features/shared/notifications/data/models/notification_model.dart';
@@ -20,5 +19,4 @@ class NotificationsRepo {
     );
     return response;
   }
-    
 }

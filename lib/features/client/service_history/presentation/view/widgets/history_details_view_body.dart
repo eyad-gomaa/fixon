@@ -101,7 +101,7 @@ class HistoryDetailsViewBody extends StatelessWidget {
                                     TextSpan(
                                       text:
                                           state.serviceDetails?.serviceDate
-                                              ?.toString() ??
+                                              .toString() ??
                                           "",
                                       style: Theme.of(context)
                                           .textTheme

@@ -1,7 +1,8 @@
+import 'dart:developer';
+
 import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:fixon/core/extensions/gap_extension.dart';
-import 'package:fixon/core/extensions/navigation_context_extension.dart';
 import 'package:fixon/core/extensions/padding_widget_extension.dart';
 import 'package:fixon/core/manager/color_manager/color_manager.dart';
 import 'package:fixon/core/utiles/cubit/cubit_states.dart';
@@ -10,7 +11,6 @@ import 'package:fixon/core/utiles/progress_helper.dart';
 import 'package:fixon/core/utiles/toast_helper.dart';
 import 'package:fixon/core/widgets/base_image_picker.dart';
 import 'package:fixon/core/widgets/buttons/primary_button.dart';
-import 'package:fixon/core/widgets/dialogs/custom_dialog.dart';
 import 'package:fixon/core/widgets/fields/custom_text_field.dart';
 import 'package:fixon/core/widgets/fields/custom_drop_down.dart';
 import 'package:fixon/core/widgets/fields/fake_field.dart';
@@ -97,18 +97,23 @@ class _AddNewCarViewBodyState extends State<AddNewCarViewBody> {
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<CarsCubit, CarsState>(
+      listenWhen: (previous, current) {
+        return previous.addCarState != current.addCarState;
+      },
       listener: (context, state) {
         if (state.addCarState == CubitState.loading) {
           ProgressHelper.show();
         }
         if (state.addCarState == CubitState.success) {
+          log('test rebuild');
           ProgressHelper.hide();
-          context.pop();
-          CustomDialog.showSuccessDialog(
-            context: context,
-            title: "car_added_successfully".tr(),
-            message: "car_added_successfully_description".tr(),
-          );
+
+          Navigator.pop(context, true);
+          // CustomDialog.showSuccessDialog(
+          //   context: context,
+          //   title: "car_added_successfully".tr(),
+          //   message: "car_added_successfully_description".tr(),
+          // );
         }
         if (state.addCarState == CubitState.error) {
           ProgressHelper.hide();
@@ -266,6 +271,7 @@ class _AddNewCarViewBodyState extends State<AddNewCarViewBody> {
                     }
                   },
                 ),
+                SizedBox(height: 30),
               ],
             ),
           ),

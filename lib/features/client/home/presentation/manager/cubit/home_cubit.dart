@@ -3,7 +3,6 @@ import 'package:fixon/core/utiles/cubit/cubit_states.dart';
 import 'package:fixon/features/client/home/data/repos/home_repo.dart';
 import 'package:fixon/features/client/home/presentation/manager/cubit/home_state.dart';
 import 'package:flutter/material.dart';
-import 'package:meta/meta.dart';
 
 class HomeCubit extends Cubit<HomeState> {
   HomeCubit({required this.homeRepo}) : super(HomeState()) {
@@ -15,6 +14,11 @@ class HomeCubit extends Cubit<HomeState> {
   }
   final HomeRepo homeRepo;
   final PageController pageController = PageController();
+
+  void changeBottomNavIndex(int index) {
+    emit(state.copyWith(currentBottomNavIndex: index));
+    pageController.jumpToPage(index);
+  }
 
   Future<void> getUserData() async {
     emit(state.copyWith(getUserDataStatus: CubitState.loading));

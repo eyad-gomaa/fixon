@@ -2,7 +2,6 @@ import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:fixon/core/extensions/gap_extension.dart';
-import 'package:fixon/core/manager/color_manager/color_manager.dart';
 import 'package:fixon/core/utiles/toast_helper.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:whatsapp_unilink/whatsapp_unilink.dart' as whatsapp;

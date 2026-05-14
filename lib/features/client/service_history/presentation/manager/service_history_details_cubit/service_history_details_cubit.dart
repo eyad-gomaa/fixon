@@ -2,7 +2,6 @@ import 'package:bloc/bloc.dart';
 import 'package:fixon/core/utiles/cubit/cubit_states.dart';
 import 'package:fixon/features/client/service_history/data/repo/service_details_repo.dart';
 import 'package:fixon/features/client/service_history/presentation/manager/service_history_details_cubit/service_history_details_state.dart';
-import 'package:meta/meta.dart';
 
 class ServiceHistoryDetailsCubit extends Cubit<ServiceHistoryDetailsState> {
   ServiceHistoryDetailsCubit({required this.serviceDetailsRepo})

@@ -3,6 +3,7 @@ import 'package:fixon/core/extensions/navigation_context_extension.dart';
 import 'package:fixon/core/navigation/router_path.dart';
 import 'package:fixon/core/services/service_locator.dart';
 import 'package:fixon/core/extensions/gap_extension.dart';
+import 'package:fixon/core/manager/assets_manager/icon_manager.dart';
 import 'package:fixon/core/manager/color_manager/color_manager.dart';
 import 'package:fixon/core/utiles/cubit/cubit_states.dart';
 import 'package:fixon/core/widgets/buttons/primary_button.dart';
@@ -15,7 +16,6 @@ import 'package:fixon/features/client/service_booking/presentation/manager/booki
 import 'package:fixon/features/client/service_booking/presentation/manager/booking_details_cubit/booking_details_state.dart';
 import 'package:fixon/features/client/service_booking/presentation/view/widgets/booking_status_step.dart';
 import 'package:fixon/features/client/service_booking/presentation/view/widgets/rating_dialog.dart';
-import 'package:fixon/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skeletonizer/skeletonizer.dart';
@@ -28,7 +28,6 @@ class BookingConfirmedView extends StatelessWidget {
   });
 
   final int id;
-
   final bool isPastBooking;
 
   @override
@@ -121,51 +120,69 @@ class BookingConfirmedView extends StatelessWidget {
                                 ),
                               ],
                             ),
+
                             if (details?.serviceVariantName != null) ...[
                               10.height,
-                              Text.rich(
-                                TextSpan(
-                                  children: [
+                              Row(
+                                children: [
+                                  CustomImage(
+                                    image: IconManager.toolsfolder,
+                                    height: 20,
+                                    width: 20,
+                                  ),
+                                  6.width,
+                                  Text.rich(
                                     TextSpan(
-                                      text: "${"service_variant_label".tr()} ",
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .bodyMedium
-                                          ?.copyWith(
-                                            fontWeight: FontWeight.bold,
-                                          ),
+                                      children: [
+                                        TextSpan(
+                                          text:
+                                              "${"service_variant_label".tr()} ",
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodyMedium
+                                              ?.copyWith(
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                        ),
+                                        TextSpan(
+                                          text:
+                                              details?.serviceVariantName ?? '',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodyMedium
+                                              ?.copyWith(
+                                                color:
+                                                    ColorManager.secondaryText,
+                                              ),
+                                        ),
+                                      ],
                                     ),
-                                    TextSpan(
-                                      text: details?.serviceVariantName ?? '',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .bodyMedium
-                                          ?.copyWith(
-                                            color: ColorManager.secondaryText,
-                                          ),
-                                    ),
-                                  ],
-                                ),
+                                  ),
+                                ],
                               ),
                             ],
+
                             12.height,
+
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Row(
-                                  children: [
-                                    CustomImage(
-                                      image: Assets.icons.icCalendar.path,
-                                      height: 20,
-                                      width: 20,
-                                    ),
-                                    8.width,
-                                    Text.rich(
-                                      TextSpan(
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      // date + time in one row
+                                      Row(
                                         children: [
-                                          TextSpan(
-                                            text:
-                                                "${"service_date_label".tr()} ",
+                                          CustomImage(
+                                            image: IconManager.clock,
+                                            height: 20,
+                                            width: 20,
+                                          ),
+                                          6.width,
+                                          Text(
+                                            details?.serviceDate ?? '',
                                             style: Theme.of(context)
                                                 .textTheme
                                                 .bodyMedium
@@ -173,20 +190,25 @@ class BookingConfirmedView extends StatelessWidget {
                                                   fontWeight: FontWeight.bold,
                                                 ),
                                           ),
-                                          TextSpan(
-                                            text: details?.serviceDate ?? '',
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .bodyMedium
-                                                ?.copyWith(
-                                                  color: ColorManager
-                                                      .secondaryText,
-                                                ),
+                                          10.width,
+                                          Row(
+                                            children: [
+                                              Text(
+                                                details?.serviceTime ?? '',
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .bodyMedium
+                                                    ?.copyWith(
+                                                      color: ColorManager
+                                                          .secondaryText,
+                                                    ),
+                                              ),
+                                            ],
                                           ),
                                         ],
                                       ),
-                                    ),
-                                  ],
+                                    ],
+                                  ),
                                 ),
                                 if (details?.mileage != null)
                                   Text(
@@ -205,8 +227,10 @@ class BookingConfirmedView extends StatelessWidget {
                           ],
                         ),
                       ),
+
                       20.height,
-                      // Timeline الحالات
+
+                      // Timeline
                       Container(
                         width: double.infinity,
                         padding: const EdgeInsets.all(16),
@@ -261,11 +285,21 @@ class BookingConfirmedView extends StatelessWidget {
                               isCompleted:
                                   details?.timeline.arrivalStep.isCompleted ??
                                   false,
+                              isLast: false,
+                            ),
+                            BookingStatusStep(
+                              title: "booking_status_completed".tr(),
+                              date: details?.timeline.completedStep.date,
+                              time: details?.timeline.completedStep.time,
+                              isCompleted:
+                                  details?.timeline.completedStep.isCompleted ??
+                                  false,
                               isLast: true,
                             ),
                           ],
                         ),
                       ),
+
                       if (isPastBooking) 100.height,
                     ],
                   ),
@@ -274,6 +308,7 @@ class BookingConfirmedView extends StatelessWidget {
             );
           },
         ),
+
         bottomNavigationBar: isPastBooking
             ? BlocBuilder<BookingDetailsCubit, BookingDetailsState>(
                 builder: (context, state) {

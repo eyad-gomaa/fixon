@@ -12,95 +12,99 @@ import 'package:flutter/material.dart';
 class CarCard extends StatelessWidget {
   const CarCard({super.key, required this.car});
   final CarModel car;
+
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(4),
-              topRight: Radius.circular(4),
-            ),
-            border: Border(
-              top: BorderSide(
-                color: ColorManager.subText.withAlpha(50),
-                width: 1,
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: ColorManager.subText.withAlpha(50), width: 1),
+        color: ColorManager.white,
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Stack(
+            children: [
+              AspectRatio(
+                aspectRatio: 2,
+                child: CustomImage(
+                  image: car.image ?? Assets.images.logoPng.path,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                ),
               ),
-              left: BorderSide(
-                color: ColorManager.subText.withAlpha(50),
-                width: 1,
-              ),
-              right: BorderSide(
-                color: ColorManager.subText.withAlpha(50),
-                width: 1,
-              ),
-            ),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Stack(
-                  clipBehavior: Clip.none,
-                  children: [
-                    Center(
-                      child: CustomImage(
-                        image: car.image ?? Assets.images.logoPng.path,
-                        height: 40,
-                      ),
+              if (car.needsMileageUpdate == true)
+                Positioned(
+                  top: 8,
+                  left: 8,
+                  child: Container(
+                    width: 24,
+                    height: 24,
+                    decoration: BoxDecoration(
+                      color: ColorManager.primary,
+                      shape: BoxShape.circle,
                     ),
-                    if (car.needsMileageUpdate == true)
-                      Positioned(
-                        top: -6,
-                        left: 0,
-                        child: Container(
-                          width: 24,
-                          height: 24,
-                          decoration: BoxDecoration(
-                            color: ColorManager.primary,
-                            shape: BoxShape.circle,
-                          ),
-                          child: const Center(
-                            child: Text(
-                              '!',
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontWeight: FontWeight.bold,
-                                fontSize: 14,
-                              ),
-                            ),
-                          ),
+                    child: const Center(
+                      child: Text(
+                        '!',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 14,
                         ),
                       ),
-                  ],
+                    ),
+                  ),
                 ),
-                16.height,
+            ],
+          ),
+
+          // البيانات
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // اسم السيارة
                 Text(
                   car.brand ?? "",
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     color: ThemeManager.getSecondaryTextColor(context),
                     fontWeight: FontWeight.bold,
                   ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
-                8.height,
+                4.height,
+                // السنة والكيلومترات
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      car.manufactureYear?.toString() ?? "",
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: ThemeManager.getSubTextTheme(context).color,
-                        fontWeight: FontWeight.bold,
+                    Flexible(
+                      child: Text(
+                        car.manufactureYear?.toString() ?? "",
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: ThemeManager.getSubTextTheme(context).color,
+                          fontWeight: FontWeight.w500,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
-                    Text(
-                      "${car.mileage?.toString() ?? ""} ${"kilometers".tr()}",
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: ThemeManager.getSubTextTheme(context).color,
-                        fontWeight: FontWeight.bold,
+                    8.width,
+                    Flexible(
+                      child: Text(
+                        "${car.mileage?.toString() ?? ""} ${"km".tr()}",
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: ThemeManager.getSubTextTheme(context).color,
+                          fontWeight: FontWeight.w500,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.end,
                       ),
                     ),
                   ],
@@ -108,35 +112,29 @@ class CarCard extends StatelessWidget {
               ],
             ),
           ),
-        ),
-        GestureDetector(
-          onTap: () {
-            context.pushNamed(RouterPath.carDetailsView, arguments: car.id);
-          },
-          child: Container(
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.only(
-                bottomLeft: Radius.circular(4),
-                bottomRight: Radius.circular(4),
-              ),
-              color: ColorManager.primary,
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
+
+          const Expanded(child: SizedBox()),
+
+          GestureDetector(
+            onTap: () {
+              context.pushNamed(RouterPath.carDetailsView, arguments: car.id);
+            },
+            child: Container(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              decoration: BoxDecoration(color: ColorManager.primary),
+              child: Center(
+                child: Text(
                   'more_details'.tr(),
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: ColorManager.white,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-              ],
+              ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

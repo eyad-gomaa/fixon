@@ -14,7 +14,6 @@ import 'package:fixon/core/widgets/image/custom_image.dart';
 import 'package:fixon/features/shared/auth/data/models/otp_view_arguments.dart';
 import 'package:fixon/features/shared/auth/presentation/manager/sign_up_cubit/sign_up_cubit.dart';
 import 'package:fixon/features/shared/auth/presentation/manager/sign_up_cubit/sign_up_state.dart';
-import 'package:fixon/features/shared/auth/presentation/view/sign_in/widgets/sign_in_view_body.dart';
 import 'package:fixon/features/shared/auth/presentation/view/social/social_login.dart';
 import 'package:fixon/gen/assets.gen.dart';
 import 'package:flutter/material.dart';

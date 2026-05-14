@@ -1,20 +1,18 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:fixon/core/extensions/gap_extension.dart';
 import 'package:fixon/core/manager/color_manager/color_manager.dart';
-import 'package:fixon/core/manager/style_manager/text_style_manager.dart';
 import 'package:fixon/core/services/service_locator.dart';
 import 'package:fixon/core/widgets/image/custom_image.dart';
 import 'package:fixon/features/client/cars/presentation/view/my_cars_view.dart';
 import 'package:fixon/features/client/service_history/presentation/view/my_history_view.dart';
 import 'package:fixon/features/client/home/data/repos/home_repo.dart';
 import 'package:fixon/features/client/home/presentation/manager/cubit/home_cubit.dart';
+import 'package:fixon/features/client/home/presentation/manager/cubit/home_state.dart';
 import 'package:fixon/features/client/home/presentation/view/client_home.dart';
-import 'package:fixon/features/client/home/presentation/view/widgets/client_home_view_body.dart';
 import 'package:fixon/features/shared/settings/presentation/view/views/settings_view.dart';
 import 'package:fixon/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
 class ClientBottomNavBar extends StatefulWidget {
   const ClientBottomNavBar({super.key});
@@ -66,7 +64,7 @@ class _ClientBottomNavBarState extends State<ClientBottomNavBar> {
                     ),
                   ],
                   onTap: (index) {
-                    context.read<HomeCubit>().pageController.jumpToPage(index);
+                    context.read<HomeCubit>().changeBottomNavIndex(index);
                   },
                 ),
               ],
@@ -78,17 +76,43 @@ class _ClientBottomNavBarState extends State<ClientBottomNavBar> {
   }
 }
 
-class BottomNavBar extends StatefulWidget {
+class BottomNavBar extends StatelessWidget {
   const BottomNavBar({super.key, required this.items, required this.onTap});
   final List<BottomNavBarItem> items;
   final Function(int) onTap;
+
   @override
-  State<BottomNavBar> createState() => _BottomNavBarState();
+  Widget build(BuildContext context) {
+    return BlocBuilder<HomeCubit, HomeState>(
+      buildWhen: (previous, current) =>
+          previous.currentBottomNavIndex != current.currentBottomNavIndex,
+      builder: (context, state) {
+        return _BottomNavBarContent(
+          items: items,
+          onTap: onTap,
+          currentIndex: state.currentBottomNavIndex ?? 0,
+        );
+      },
+    );
+  }
 }
 
-class _BottomNavBarState extends State<BottomNavBar>
+class _BottomNavBarContent extends StatefulWidget {
+  const _BottomNavBarContent({
+    required this.items,
+    required this.onTap,
+    required this.currentIndex,
+  });
+  final List<BottomNavBarItem> items;
+  final Function(int) onTap;
+  final int currentIndex;
+
+  @override
+  State<_BottomNavBarContent> createState() => _BottomNavBarContentState();
+}
+
+class _BottomNavBarContentState extends State<_BottomNavBarContent>
     with TickerProviderStateMixin {
-  int _currentIndex = 0;
   late AnimationController _slideController;
   late Animation<Offset> _slideAnimation;
 
@@ -100,8 +124,8 @@ class _BottomNavBarState extends State<BottomNavBar>
       vsync: this,
     );
     _slideAnimation = Tween<Offset>(
-      begin: const Offset(0, 1.0), // Start from below the screen
-      end: Offset.zero, // End at normal position
+      begin: const Offset(0, 1.0),
+      end: Offset.zero,
     ).animate(CurvedAnimation(parent: _slideController, curve: Curves.linear));
 
     // Start the animation
@@ -133,9 +157,6 @@ class _BottomNavBarState extends State<BottomNavBar>
               widget.items.length,
               (index) => GestureDetector(
                 onTap: () {
-                  setState(() {
-                    _currentIndex = index;
-                  });
                   widget.onTap(index);
                 },
                 child: Column(
@@ -146,7 +167,7 @@ class _BottomNavBarState extends State<BottomNavBar>
                       duration: const Duration(milliseconds: 300),
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: _currentIndex == index
+                        color: widget.currentIndex == index
                             ? ColorManager.primary
                             : null,
                         shape: BoxShape.circle,
@@ -161,7 +182,7 @@ class _BottomNavBarState extends State<BottomNavBar>
                     Text(
                       widget.items[index].title.tr(),
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: _currentIndex == index
+                        color: widget.currentIndex == index
                             ? ColorManager.white
                             : ColorManager.subText,
                       ),

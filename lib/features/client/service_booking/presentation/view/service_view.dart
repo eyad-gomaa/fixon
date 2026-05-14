@@ -9,6 +9,7 @@ import 'package:fixon/features/client/service_booking/data/models/service_bookin
 import 'package:fixon/features/client/service_booking/data/repos/service_repo.dart';
 import 'package:fixon/features/client/service_booking/presentation/manager/service_cubit/service_cubit.dart';
 import 'package:fixon/features/client/service_booking/presentation/manager/select_car_cubit/select_car_cubit.dart';
+import 'package:fixon/features/client/service_booking/presentation/manager/service_cubit/service_state.dart';
 import 'package:fixon/features/client/service_booking/presentation/view/widgets/service_view_body.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -35,18 +36,23 @@ class ServiceView extends StatelessWidget {
             bottomNavigationBar: SafeArea(
               child: Padding(
                 padding: const EdgeInsets.all(16.0),
-                child: PrimaryButton(
-                  text: "book_service".tr(),
-                  onPressed: () {
-                    context.pushNamed(
-                      RouterPath.selectCarView,
-                      arguments: ServiceBookingModel(
-                        serviceId: service.id,
-                        variantId: context
-                            .read<ServiceCubit>()
-                            .state
-                            .selectedVariantId,
-                      ),
+                child: BlocSelector<ServiceCubit, ServiceState, int?>(
+                  selector: (state) {
+                    return state.selectedVariantId;
+                  },
+                  builder: (context, selectedVariantId) {
+                    return PrimaryButton(
+                      isDisabled: selectedVariantId == null,
+                      text: "book_service".tr(),
+                      onPressed: () {
+                        context.pushNamed(
+                          RouterPath.selectCarView,
+                          arguments: ServiceBookingModel(
+                            serviceId: service.id,
+                            variantId: selectedVariantId,
+                          ),
+                        );
+                      },
                     );
                   },
                 ),

@@ -5,7 +5,6 @@ import 'package:fixon/core/extensions/navigation_context_extension.dart';
 import 'package:fixon/core/local_storage_manager/secure_storage_helper.dart';
 import 'package:fixon/core/local_storage_manager/shared_prefrences_helper.dart';
 import 'package:fixon/core/manager/color_manager/color_manager.dart';
-import 'package:fixon/core/manager/theme_manager/light_theme.dart';
 import 'package:fixon/core/navigation/router_path.dart';
 import 'package:fixon/core/services/service_locator.dart';
 import 'package:fixon/core/utiles/cubit/cubit_states.dart';

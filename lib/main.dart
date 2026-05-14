@@ -1,6 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:fixon/core/services/fcm_service.dart';
 import 'package:fixon/core/services/service_locator.dart';
 import 'package:fixon/firebase_options.dart';
 import 'package:fixon/fix_on_app.dart';
@@ -23,7 +22,6 @@ void main() async {
 }
 
 Future<void> initServices() async {
-
   await EasyLocalization.ensureInitialized();
   EasyLocalization.logger.enableBuildModes = [];
   await setupServiceLocator();

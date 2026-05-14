@@ -2,7 +2,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:fixon/core/extensions/gap_extension.dart';
 import 'package:fixon/core/extensions/padding_widget_extension.dart';
 import 'package:fixon/core/manager/color_manager/color_manager.dart';
-import 'package:fixon/core/manager/style_manager/text_style_manager.dart';
 import 'package:fixon/core/widgets/buttons/custom_text_button.dart';
 import 'package:fixon/core/widgets/buttons/primary_button.dart';
 import 'package:fixon/core/widgets/card_decoration.dart';

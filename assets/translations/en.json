@@ -96,6 +96,7 @@
     "booking_status_assigned": "Service Assigned to Technician",
     "booking_status_on_the_way": "Technician on the Way",
     "booking_status_arrived": "Technician Arrived",
+    "booking_status_completed": "Service Completed",
     "time_label": "Time",
     "date_label": "Date",
     "march": "March",

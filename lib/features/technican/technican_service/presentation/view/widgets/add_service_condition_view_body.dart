@@ -21,41 +21,31 @@ import 'package:skeletonizer/skeletonizer.dart';
 class AddServiceConditionViewBody extends StatefulWidget {
   const AddServiceConditionViewBody({super.key, required this.serviceId});
   final int serviceId;
+
   @override
   State<AddServiceConditionViewBody> createState() =>
       _AddServiceConditionViewBodyState();
 }
 
 class _AddServiceConditionViewBodyState
-    extends State<AddServiceConditionViewBody>
-    with SingleTickerProviderStateMixin {
+    extends State<AddServiceConditionViewBody> {
   late PageController _pageController;
-  int _currentPage = 0;
-  List<Widget> _pages = [];
-
-  /// itemId -> selected optionId (one option per item; editing overwrites)
-  final Map<int, int> _selectedOptionsByItemId = {};
-  final TextEditingController _mileageController = TextEditingController();
-  final TextEditingController _notesController = TextEditingController();
+  late TextEditingController _mileageController;
+  late TextEditingController _notesController;
 
   @override
   void initState() {
     super.initState();
-    _pageController = PageController(initialPage: 0);
-    _pageController.addListener(() {
-      if (_pageController.page != null) {
-        setState(() {
-          _currentPage = _pageController.page!.round();
-        });
-      }
-    });
+    _pageController = PageController();
+    _mileageController = TextEditingController();
+    _notesController = TextEditingController();
   }
 
   @override
   void dispose() {
+    _pageController.dispose();
     _mileageController.dispose();
     _notesController.dispose();
-    _pageController.dispose();
     super.dispose();
   }
 
@@ -72,17 +62,24 @@ class _AddServiceConditionViewBodyState
         } else if (state.submitStatus == CubitState.loading) {
           ProgressHelper.show();
         }
+
+        // Sync page controller with state
+        if (_pageController.hasClients &&
+            _pageController.page?.round() != state.currentPage) {
+          _pageController.jumpToPage(state.currentPage);
+        }
       },
       builder: (context, state) {
-        _pages = state.structure?.map((e) => _buildPage(e)).toList() ?? [];
-        _pages.add(_buildLastPage());
+        final pages = _buildPages(state);
+
         return Skeletonizer(
           enabled: state.getStructureStatus == CubitState.loading,
           child: Column(
             children: [
-              if (state.getStructureStatus == CubitState.success) ...[
+              if (state.getStructureStatus == CubitState.success &&
+                  state.totalPages > 0) ...[
                 LinearProgressIndicator(
-                  value: (_currentPage + 1) / _pages.length,
+                  value: (state.currentPage + 1) / state.totalPages,
                   color: ColorManager.primary,
                   backgroundColor: ColorManager.border,
                   borderRadius: BorderRadius.circular(16),
@@ -93,8 +90,9 @@ class _AddServiceConditionViewBodyState
               Expanded(
                 child: PageView.builder(
                   controller: _pageController,
-                  itemCount: _pages.length,
-                  itemBuilder: (context, index) => _pages[index],
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: pages.length,
+                  itemBuilder: (context, index) => pages[index],
                 ),
               ),
             ],
@@ -104,94 +102,34 @@ class _AddServiceConditionViewBodyState
     );
   }
 
-  Widget _buildNavigationButtons(
-    BuildContext context,
-    AddServiceConditionState state,
-  ) {
-    return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            GestureDetector(
-              onTap: _currentPage > 0
-                  ? () {
-                      _pageController.previousPage(
-                        duration: const Duration(milliseconds: 300),
-                        curve: Curves.easeInOut,
-                      );
-                    }
-                  : null,
-              child: Text(
-                "previous".tr(),
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  color: _currentPage > 0
-                      ? ColorManager.subText
-                      : ColorManager.subText.withValues(alpha: 0.5),
-                ),
-              ),
-            ),
-            if (state.getStructureStatus == CubitState.success) ...[
-              if (_currentPage < _pages.length - 1) ...[
-                GestureDetector(
-                  onTap: (state.submitStatus == CubitState.loading)
-                      ? null
-                      : () {
-                          if (_currentPage < _pages.length - 1) {
-                            _pageController.nextPage(
-                              duration: const Duration(milliseconds: 300),
-                              curve: Curves.easeInOut,
-                            );
-                          }
-                        },
-                  child: Row(
-                    children: [
-                      Text(
-                        "next".tr(),
-                        style: Theme.of(context).textTheme.titleMedium
-                            ?.copyWith(
-                              color: _currentPage < _pages.length - 1
-                                  ? ColorManager.primary
-                                  : ColorManager.primary.withValues(alpha: 0.5),
-                            ),
-                      ),
-                      8.width,
-                      Icon(
-                        TablerIcons.chevron_left,
-                        color: _currentPage < _pages.length - 1
-                            ? ColorManager.primary
-                            : ColorManager.primary.withValues(alpha: 0.5),
-                      ),
-                    ],
-                  ),
-                ),
-              ] else ...[
-                PrimaryButton(
-                  width: 48,
-                  text: "save".tr(),
-                  onPressed: () {
-                    _submit();
-                  },
-                ),
-              ],
-            ],
-          ],
-        ),
-      ),
-    ).paddingHorizontal(16);
+  List<Widget> _buildPages(AddServiceConditionState state) {
+    final pages = <Widget>[];
+
+    // Category pages
+    if (state.structure != null) {
+      for (var category in state.structure!) {
+        pages.add(_buildCategoryPage(category, state));
+      }
+    }
+
+    // Last page (mileage & notes)
+    pages.add(_buildLastPage(state));
+
+    return pages;
   }
 
-  Widget _buildPage(ServiceConditionCategory category) {
+  Widget _buildCategoryPage(
+    ServiceConditionCategory category,
+    AddServiceConditionState state,
+  ) {
     return SingleChildScrollView(
       physics: const AlwaysScrollableScrollPhysics(),
-
       child: Column(
         children: [
           20.height,
           Container(
-            margin: EdgeInsets.symmetric(horizontal: 16),
-            padding: EdgeInsets.all(16),
+            margin: const EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: ColorManager.white,
               borderRadius: BorderRadius.circular(8),
@@ -200,7 +138,7 @@ class _AddServiceConditionViewBodyState
                 BoxShadow(
                   color: Colors.black.withValues(alpha: 0.08),
                   blurRadius: 20,
-                  offset: Offset(0, 0),
+                  offset: const Offset(0, 0),
                 ),
               ],
             ),
@@ -218,65 +156,58 @@ class _AddServiceConditionViewBodyState
                     ),
                   ],
                 ),
-                ...List.generate(category.items.length, (index) {
-                  final serviceItem = category.items[index];
-                  return CustomDropDown(
-                    hint: serviceItem.name,
-                    label: serviceItem.name,
-                    value: _getSelectedOptionName(
-                      serviceItem.options,
-                      serviceItem.id,
-                    ).toString(),
-                    items: serviceItem.options
-                        .map(
-                          (e) => CustomDropDownItem(
-                            title: e.value,
-                            value: e.id.toString(),
-                          ),
-                        )
-                        .toList(),
-                    onChanged: (item) {
-                      final optionId = int.tryParse(item.value);
-                      if (optionId != null) {
-                        setState(() {
-                          _selectedOptionsByItemId[serviceItem.id] = optionId;
-                        });
-                      }
-                    },
-                  );
-                }),
+                ...category.items.map(
+                  (item) => _buildDropdownField(item, state),
+                ),
               ],
             ),
           ),
           40.height,
-          _buildNavigationButtons(
-            context,
-            context.read<AddServiceConditionCubit>().state,
-          ),
+          _buildNavigationButtons(state),
         ],
       ),
     );
   }
 
-  String _getSelectedOptionName(
-    List<ServiceConditionOption> options,
-    int itemId,
+  Widget _buildDropdownField(
+    ServiceConditionItem item,
+    AddServiceConditionState state,
   ) {
-    final option = _selectedOptionsByItemId[itemId];
-    if (option == null) return "";
-    return options.firstWhere((e) => e.id == option).value;
+    final selectedOptionId = state.selectedOptionsByItemId[item.id];
+    final selectedOption = selectedOptionId != null
+        ? item.options.firstWhere((e) => e.id == selectedOptionId).value
+        : "";
+
+    return CustomDropDown(
+      hint: item.name,
+      label: item.name,
+      value: selectedOption,
+      items: item.options
+          .map(
+            (e) => CustomDropDownItem(title: e.value, value: e.id.toString()),
+          )
+          .toList(),
+      onChanged: (selectedItem) {
+        final optionId = int.tryParse(selectedItem.value);
+        if (optionId != null) {
+          context.read<AddServiceConditionCubit>().selectOption(
+            item.id,
+            optionId,
+          );
+        }
+      },
+    );
   }
 
-  Widget _buildLastPage() {
+  Widget _buildLastPage(AddServiceConditionState state) {
     return SingleChildScrollView(
       physics: const AlwaysScrollableScrollPhysics(),
       child: Column(
         children: [
           20.height,
-
           Container(
-            margin: EdgeInsets.symmetric(horizontal: 16),
-            padding: EdgeInsets.all(16),
+            margin: const EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: ColorManager.white,
               borderRadius: BorderRadius.circular(8),
@@ -285,7 +216,7 @@ class _AddServiceConditionViewBodyState
                 BoxShadow(
                   color: Colors.black.withValues(alpha: 0.08),
                   blurRadius: 20,
-                  offset: Offset(0, 0),
+                  offset: const Offset(0, 0),
                 ),
               ],
             ),
@@ -312,12 +243,17 @@ class _AddServiceConditionViewBodyState
                   label: "kilometer_counter".tr(),
                   keyboardType: TextInputType.number,
                   controller: _mileageController,
+                  onChanged: (value) {
+                    context.read<AddServiceConditionCubit>().updateMileage(
+                      value,
+                    );
+                  },
                   suffixIcon: Column(
                     mainAxisSize: MainAxisSize.min,
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Container(
-                        padding: EdgeInsets.symmetric(
+                        padding: const EdgeInsets.symmetric(
                           horizontal: 12,
                           vertical: 4,
                         ),
@@ -343,8 +279,8 @@ class _AddServiceConditionViewBodyState
           ),
           16.height,
           Container(
-            margin: EdgeInsets.symmetric(horizontal: 16),
-            padding: EdgeInsets.all(16),
+            margin: const EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: ColorManager.white,
               borderRadius: BorderRadius.circular(8),
@@ -353,7 +289,7 @@ class _AddServiceConditionViewBodyState
                 BoxShadow(
                   color: Colors.black.withValues(alpha: 0.08),
                   blurRadius: 20,
-                  offset: Offset(0, 0),
+                  offset: const Offset(0, 0),
                 ),
               ],
             ),
@@ -380,31 +316,93 @@ class _AddServiceConditionViewBodyState
                   label: "extra_notes".tr(),
                   keyboardType: TextInputType.text,
                   controller: _notesController,
+                  onChanged: (value) {
+                    context.read<AddServiceConditionCubit>().updateNotes(value);
+                  },
                   maxLines: 5,
                 ),
               ],
             ),
           ),
           40.height,
-          _buildNavigationButtons(
-            context,
-            context.read<AddServiceConditionCubit>().state,
-          ),
+          _buildNavigationButtons(state),
         ],
       ),
     );
   }
 
-  void _submit() {
-    final mileage = int.tryParse(_mileageController.text.trim()) ?? 0;
-    final notes = _notesController.text.trim();
-    final optionIds = _selectedOptionsByItemId.values.toList();
+  Widget _buildNavigationButtons(AddServiceConditionState state) {
+    if (state.totalPages == 0) {
+      return const SizedBox.shrink();
+    }
 
-    context.read<AddServiceConditionCubit>().submitCarCondition(
-      serviceBookingId: widget.serviceId,
-      mileage: mileage,
-      notes: notes,
-      optionIds: optionIds,
-    );
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            // زر السابق
+            GestureDetector(
+              onTap: state.currentPage > 0
+                  ? () =>
+                        context.read<AddServiceConditionCubit>().previousPage()
+                  : null,
+              child: Text(
+                "previous".tr(),
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  color: state.currentPage > 0
+                      ? ColorManager.subText
+                      : ColorManager.subText.withValues(alpha: 0.5),
+                ),
+              ),
+            ),
+
+            // زر التالي أو حفظ
+            if (state.isLastPage)
+              PrimaryButton(
+                width: 100,
+                text: "save".tr(),
+                onPressed:
+                    state.canGoNext && state.submitStatus != CubitState.loading
+                    ? () {
+                        context
+                            .read<AddServiceConditionCubit>()
+                            .submitCarCondition(
+                              serviceBookingId: widget.serviceId,
+                            );
+                      }
+                    : null,
+              )
+            else
+              GestureDetector(
+                onTap:
+                    state.canGoNext && state.submitStatus != CubitState.loading
+                    ? () => context.read<AddServiceConditionCubit>().nextPage()
+                    : null,
+                child: Row(
+                  children: [
+                    Text(
+                      "next".tr(),
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        color: state.canGoNext
+                            ? ColorManager.primary
+                            : ColorManager.primary.withValues(alpha: 0.5),
+                      ),
+                    ),
+                    8.width,
+                    Icon(
+                      TablerIcons.chevron_left,
+                      color: state.canGoNext
+                          ? ColorManager.primary
+                          : ColorManager.primary.withValues(alpha: 0.5),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        ),
+      ),
+    ).paddingHorizontal(16);
   }
 }

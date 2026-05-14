@@ -1,5 +1,4 @@
 import 'dart:convert';
-
 import 'package:fixon/core/constants/keys.dart';
 import 'package:fixon/core/extensions/context_extension.dart';
 import 'package:fixon/core/extensions/navigation_context_extension.dart';
@@ -24,38 +23,64 @@ class SplashViewBody extends StatefulWidget {
 class _SplashViewBodyState extends State<SplashViewBody> {
   @override
   void initState() {
+    super.initState();
     Future.delayed(3.seconds, () async {
-      getIt<SharedPrefsHelper>().remove(Keys.token);
-      final userData = getIt<SharedPrefsHelper>().getString(Keys.userData);
+      if (!mounted) return;
+
       final token = await getIt<SecureStorageHelper>().getString(Keys.token);
-      final authUser = AuthUser.fromJson(jsonDecode(userData ?? "{}"));
-      if (token != null && token.isNotEmpty) {
-        AppLogger.log("token: $token");
-        AppLogger.log("authUser: ${authUser.type}");
-        if (authUser.type == UserType.client) {
-          context.pushNamedAndRemoveUntil(
-            RouterPath.clientBottomNavBar,
-            predicate: (_) => false,
-          );
-        } else if (authUser.type == UserType.technician) {
-          context.pushNamedAndRemoveUntil(
-            RouterPath.technicanBottomNavBar,
-            predicate: (_) => false,
-          );
+      final userData = getIt<SharedPrefsHelper>().getString(Keys.userData);
+
+      AppLogger.log("token: $token");
+      AppLogger.log("userData: $userData");
+
+      if (token != null &&
+          token.isNotEmpty &&
+          userData != null &&
+          userData.isNotEmpty) {
+        try {
+          final authUser = AuthUser.fromJson(jsonDecode(userData));
+          AppLogger.log("authUser: ${authUser.type}");
+
+          if (!mounted) return;
+
+          if (authUser.type == UserType.client) {
+            context.pushNamedAndRemoveUntil(
+              RouterPath.clientBottomNavBar,
+              predicate: (_) => false,
+            );
+            return;
+          } else if (authUser.type == UserType.technician) {
+            context.pushNamedAndRemoveUntil(
+              RouterPath.technicanBottomNavBar,
+              predicate: (_) => false,
+            );
+            return;
+          }
+        } catch (e) {
+          AppLogger.log("Error parsing user data: $e");
+          // Clear invalid data
+          await getIt<SecureStorageHelper>().remove(Keys.token);
+          getIt<SharedPrefsHelper>().remove(Keys.userData);
         }
+      }
+
+      // No valid session, go to onboarding or user type
+      if (!mounted) return;
+
+      final showOnboarding =
+          getIt<SharedPrefsHelper>().getBool(Keys.showOnboarding) ?? true;
+      if (showOnboarding) {
+        context.pushNamedAndRemoveUntil(
+          RouterPath.onboardingView,
+          predicate: (_) => false,
+        );
       } else {
-        getIt<SharedPrefsHelper>().getBool(Keys.showOnboarding) ?? true
-            ? context.pushNamedAndRemoveUntil(
-                RouterPath.onboardingView,
-                predicate: (_) => false,
-              )
-            : context.pushNamedAndRemoveUntil(
-                RouterPath.userTypeView,
-                predicate: (_) => false,
-              );
+        context.pushNamedAndRemoveUntil(
+          RouterPath.userTypeView,
+          predicate: (_) => false,
+        );
       }
     });
-    super.initState();
   }
 
   @override

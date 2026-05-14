@@ -1,6 +1,5 @@
 import 'package:fixon/core/utiles/cubit/cubit_states.dart';
 import 'package:fixon/features/client/cars/data/models/technican_condition_model.dart';
-import 'package:fixon/features/client/service_history/data/models/history_model.dart';
 
 class TechnicanConditionState {
   final CubitState? getTechnicanConditionStatus;
